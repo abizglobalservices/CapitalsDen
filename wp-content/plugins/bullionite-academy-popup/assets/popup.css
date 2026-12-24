@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Bullionite Academy Popup, in bullionite.com's language: the night band of
+   the Academy page's booking form, carried into a dialog. Inter at 500 set
+   tight for the title with its full stop in gold, Instrument Serif for the
+   line, Fragment Mono for the small words, a gold dot before the kicker, a
+   gold rule that draws across the top, the ivory button with its gold disc.
+   A centred dialog on desktop, a sheet from the bottom on phones.
+
+   The theme's custom properties are used where they exist, with the same
+   values to fall back on. Everything is scoped under .bacad. It sits above
+   the header (40) and below the site's candle pointer (90), so the pointer
+   is never lost behind it.
+   ========================================================================== */
+
+.bacad, .bacad *, .bacad *::before, .bacad *::after { box-sizing: border-box; }
+
+.bacad {
+  --bc-night: var(--night, #121110);
+  --bc-ivory: var(--ivory, #f5f3ee);
+  --bc-ink: var(--ink, #191818);
+  --bc-gold: var(--gold, #f8b000);
+  --bc-sans: var(--sans, "B3 Sans", "Helvetica Neue", Helvetica, Arial, sans-serif);
+  --bc-serif: var(--display, "B3 Display", "B3 Serif", Georgia, serif);
+  --bc-mono: var(--mono, "B3 Mono", ui-monospace, Menlo, Consolas, monospace);
+  --bc-ease: var(--ease, cubic-bezier(.16, 1, .3, 1));
+  --bc-fade: var(--ease-fade, cubic-bezier(.45, 0, .2, 1));
+  --bc-dim: rgba(245, 243, 238, .74);
+  --bc-dimmer: rgba(245, 243, 238, .46);
+  --bc-line: rgba(245, 243, 238, .22);
+
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  font-family: var(--bc-sans);
+  color: var(--bc-ivory);
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+.bacad[hidden] { display: none !important; }
+:where(.bacad) :where(h2, p) { margin: 0; }
+:where(.bacad) :where(button) { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+.bacad__sr, .bacad__trap {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* the page behind, blurred and drawn back, as under the menu */
+.bacad__veil {
+  position: absolute; inset: 0;
+  background: rgba(18, 17, 16, .58);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  opacity: 0;
+  transition: opacity .7s var(--bc-fade);
+}
+.bacad.is-open .bacad__veil { opacity: 1; }
+
+.bacad__panel {
+  position: relative;
+  width: 100%; max-width: 520px; max-height: 100%;
+  overflow: hidden auto; overscroll-behavior: contain;
+  background: var(--bc-night);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .7);
+  opacity: 0;
+  translate: 0 26px;
+  transition: opacity .6s var(--bc-fade), translate 1s var(--bc-ease);
+}
+.bacad.is-open .bacad__panel { opacity: 1; translate: 0 0; }
+.bacad__panel:focus { outline: none; }
+
+/* the gold rule across the top, drawn as it opens */
+.bacad__panel::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 2px;
+  background: var(--bc-gold);
+  transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform 1.4s var(--bc-ease) .2s;
+}
+.bacad.is-open .bacad__panel::before { transform: none; }
+
+/* the film grain, as over the page's photographs */
+.bacad__panel::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--grain, none); mix-blend-mode: overlay; opacity: .18;
+}
+
+.bacad__grip { display: none; }
+
+.bacad__close {
+  position: absolute; top: 16px; right: 16px; z-index: 3;
+  display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--bc-line);
+  color: var(--bc-ivory);
+  transition: background .5s var(--bc-fade), border-color .5s var(--bc-fade), color .5s var(--bc-fade), rotate .7s var(--bc-ease);
+}
+.bacad__close svg { width: 10px; height: 10px; }
+.bacad__close:hover { background: var(--bc-ivory); border-color: var(--bc-ivory); color: var(--bc-ink); rotate: 90deg; }
+.bacad__close:focus-visible { outline: 2px solid var(--bc-gold); outline-offset: 3px; }
+
+.bacad__inner { position: relative; z-index: 1; padding: 48px 48px 38px; }
+
+/* the words arrive in turn */
+.bacad__inner > * { opacity: 0; translate: 0 14px; transition: opacity .9s var(--bc-fade), translate 1.2s var(--bc-ease); }
+.bacad.is-open .bacad__inner > * { opacity: 1; translate: 0 0; }
+.bacad.is-open .bacad__inner > :nth-child(1) { transition-delay: .12s; }
+.bacad.is-open .bacad__inner > :nth-child(2) { transition-delay: .2s; }
+.bacad.is-open .bacad__inner > :nth-child(3) { transition-delay: .28s; }
+.bacad.is-open .bacad__inner > :nth-child(4) { transition-delay: .36s; }
+.bacad.is-open .bacad__inner > :nth-child(5) { transition-delay: .44s; }
+.bacad.is-open .bacad__inner > :nth-child(6) { transition-delay: .5s; }
+
+.bacad__k {
+  display: flex; align-items: center; gap: .85em;
+  font-family: var(--bc-mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase;
+  color: rgba(245, 243, 238, .62);
+}
+.bacad__k i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--bc-gold); }
+
+.bacad__title {
+  margin-top: 18px; padding-right: 28px;
+  font-family: var(--bc-sans);
+  font-size: 40px; font-weight: 500; line-height: .98; letter-spacing: -.045em;
+  color: var(--bc-ivory);
+  text-wrap: balance;
+}
+.bacad__stop { color: var(--bc-gold); }
+
+.bacad__body {
+  margin-top: 16px; max-width: 26em;
+  font-family: var(--bc-serif);
+  font-size: 20px; line-height: 1.22; letter-spacing: -.005em;
+  color: var(--bc-dim);
+  text-wrap: pretty;
+}
+
+/* first name and email side by side, then the phone and the button in one
+   pill, as the page's own form */
+.bacad__form { margin-top: 28px; }
+.bacad__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bacad__pill {
+  display: flex; align-items: center; gap: 8px; min-width: 0;
+  padding: 5px 22px;
+  border: 1px solid rgba(245, 243, 238, .24); border-radius: 999px;
+  background: rgba(245, 243, 238, .04);
+  cursor: text;
+  transition: border-color .5s var(--bc-fade), background .5s var(--bc-fade);
+}
+.bacad__pill--go { grid-column: 1 / -1; padding-right: 5px; }
+.bacad__pill:hover { border-color: rgba(245, 243, 238, .4); }
+.bacad__pill:focus-within { border-color: var(--bc-gold); background: rgba(245, 243, 238, .07); }
+.bacad__pill.is-wrong { border-color: #f08a7e; }
+
+.bacad__field {
+  flex: 1 1 auto; width: 100%; min-width: 0; height: 50px; margin: 0; padding: 0;
+  border: 0; border-radius: 0; background: none; box-shadow: none;
+  -webkit-appearance: none; appearance: none;
+  color: var(--bc-ivory); font-family: var(--bc-sans); font-size: 16px; letter-spacing: -.01em;
+}
+.bacad__field:focus { outline: none; }
+.bacad__field::placeholder { color: rgba(245, 243, 238, .42); opacity: 1; }
+
+.bacad__go {
+  flex: none;
+  display: inline-flex; align-items: center; gap: 14px;
+  height: 50px; padding: 0 7px 0 22px;
+  border-radius: 999px; background: var(--bc-ivory); color: var(--bc-ink);
+  font-family: var(--bc-sans); font-size: 14px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap;
+  transition: background .5s var(--bc-fade);
+}
+.bacad__go:hover { background: #fff; }
+.bacad__go:focus-visible { outline: 2px solid var(--bc-gold); outline-offset: 3px; }
+.bacad__go i { position: relative; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--bc-gold); transition: scale .8s var(--bc-ease); }
+.bacad__go i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -6px; border-top: 1.4px solid var(--bc-ink); border-right: 1.4px solid var(--bc-ink); rotate: 45deg; transition: translate .6s var(--bc-ease); }
+.bacad__go:hover i { scale: 1.12; }
+.bacad__go:hover i::after { translate: 2px 0; }
+.bacad__go[disabled] { opacity: .6; cursor: progress; }
+
+.bacad__state { min-height: 1.5em; margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--bc-dim); }
+.bacad__state[data-state="error"] { color: #f6a99f; }
+
+/* the fine print: the form asks for a phone, so it says how it is used */
+.bacad__consent { margin-top: 2px; font-size: 11.5px; line-height: 1.55; letter-spacing: -.005em; color: var(--bc-dimmer); text-wrap: pretty; }
+
+/* answered: the form gives way to a gold disc and a line */
+.bacad__done { display: flex; align-items: center; gap: 16px; margin-top: 28px; padding: 18px 20px; border: 1px solid var(--bc-line); }
+.bacad__done[hidden] { display: none; }
+.bacad__done:focus { outline: none; }
+.bacad__done p { font-size: 15px; line-height: 1.45; color: var(--bc-ivory); }
+.bacad__tick { position: relative; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--bc-gold); scale: .4; transition: scale .9s var(--bc-ease); }
+.bacad__tick::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 6px; margin: -5px 0 0 -6px; border-left: 1.6px solid var(--bc-ink); border-bottom: 1.6px solid var(--bc-ink); rotate: -45deg; }
+.bacad.is-done .bacad__tick { scale: 1; }
+.bacad.is-done .bacad__form { display: none; }
+
+.bacad__note {
+  margin-top: 18px;
+  font-family: var(--bc-mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--bc-dimmer);
+}
+.bacad.is-done .bacad__note { display: none; }
+
+/* the page stays where it is behind it */
+html.bacad-locked, html.bacad-locked body { overscroll-behavior: none; }
+
+/* ------------------------------------------------------------------ phones */
+@media (max-width: 599px) {
+  .bacad { align-items: flex-end; padding: 0; }
+  .bacad__panel { max-width: none; translate: 0 100%; transition: opacity .4s var(--bc-fade), translate .9s var(--bc-ease); padding-bottom: env(safe-area-inset-bottom, 0); }
+  .bacad__grip { display: block; position: absolute; left: 50%; top: 10px; z-index: 3; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: rgba(245, 243, 238, .24); }
+  .bacad__inner { padding: 40px 24px 28px; }
+  .bacad__close { top: 14px; right: 14px; }
+  .bacad__title { font-size: 34px; }
+  .bacad__body { font-size: 18px; }
+  .bacad__form { margin-top: 24px; }
+  .bacad__grid { grid-template-columns: 1fr; gap: 10px; }
+  .bacad__pill { padding: 0; border: 0; border-radius: 0; background: none; }
+  .bacad__pill--go { flex-direction: column; align-items: stretch; gap: 10px; }
+  .bacad__pill:hover, .bacad__pill:focus-within { background: none; }
+  .bacad__field { height: 52px; padding: 0 20px; border: 1px solid rgba(245, 243, 238, .24); border-radius: 999px; background: rgba(245, 243, 238, .04); transition: border-color .5s var(--bc-fade); }
+  .bacad__field:focus { border-color: var(--bc-gold); }
+  .bacad__pill.is-wrong .bacad__field { border-color: #f08a7e; }
+  .bacad__go { justify-content: space-between; height: 52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bacad__veil, .bacad__panel, .bacad__panel::before, .bacad__inner > *, .bacad__tick, .bacad__close { transition: none !important; }
+  .bacad__panel, .bacad__inner > * { translate: 0 0; }
+}
