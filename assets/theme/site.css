@@ -1,0 +1,814 @@
+/* ======================================================================
+   Capital's Den v3: what every page shares
+   ----------------------------------------------------------------------
+   Tokens, base, type, the header and its menu, the team portraits, the
+   store band, the footer and the pointer: the same rules as index.html,
+   which keeps its own inline copy so the homepage stays one file. Change
+   one, change the other.
+   ====================================================================== */
+
+/* ======================================================================
+   Tokens
+   ----------------------------------------------------------------------
+   The page is laid out on a 20-column grid whose column, --u, is 5vw:
+   72px on a 1440px screen. Every size below is a multiple of it or a vw
+   value, so the composition holds at any desktop width. Under 900px the
+   grid drops to 12 columns and the type scale moves to a phone scale.
+   ====================================================================== */
+:root {
+  --u: 5vw;
+  --hd-bar: var(--u);
+  --hd: var(--hd-bar);           /* the whole header; on a phone, the bar and the words under it */
+
+  --ink: #0a0a0a;
+  --ink-2: #454545;
+  --muted: #a3a3a3;
+  --line: #d9d9d9;
+  --paper: #ffffff;
+  --mist: #f4f4f4;
+  --fog: #eeeeee;
+  --cream: #e3e3e3;
+  --brand-green: #16b364;          /* Capital's Den's yellow: fills, dots, the cursor */
+  --brand-green-ink: #0e7a43;      /* the same gold, deep enough to set as type */
+  --stone: #d5d5d5;         /* the ground of the offer panels */
+  --graphite: #2b2b2b;      /* their type */
+
+  --sans: "CD Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: "CD Serif", Georgia, "Times New Roman", serif;
+  --display: "CD Display", "CD Serif", Georgia, serif;
+  --mono: "CD Mono", ui-monospace, Menlo, Consolas, monospace;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");   /* film grain: grey noise, laid over in overlay */
+  --ease: cubic-bezier(.16, 1, .3, 1);      /* movement: a quick start and a long, soft landing */
+  --ease-out: cubic-bezier(.22, .61, .36, 1);  /* fading in as something arrives */
+  --ease-fade: cubic-bezier(.45, 0, .2, 1);  /* crossfades and colour: eased at both ends */
+
+  --fs-hero: min(11.667vw, 19.5vh);
+  --fs-panel: 11.667vw;
+  --fs-d: 3.75vw;
+  --fs-dx: 5vw;
+  --fs-fig: 5vw;
+  --fs-xl: 1.667vw;
+  --fs-l: 1.25vw;
+  --fs-m: 1vw;
+  --fs-s: .917vw;
+  --fs-xs: .75vw;
+  --fs-card: 2.083vw;
+  --ring-r: calc(var(--u) * 10);
+}
+
+@media (max-width: 899px) {
+  :root {
+    --u: 8.333vw;
+    --hd-bar: 56px;
+    --hd: calc(var(--hd-bar) + 40px);
+    --fs-hero: 17vw;
+    --fs-panel: 15vw;
+    --fs-d: 8.2vw;
+    --fs-dx: 10vw;
+    --fs-fig: 11.5vw;
+    --fs-xl: 5vw;
+    --fs-l: 4.2vw;
+    --fs-m: 3.6vw;
+    --fs-s: 3.4vw;
+    --fs-xs: 2.9vw;
+    --fs-card: 6.2vw;
+    --ring-r: calc(var(--u) * 9);
+  }
+}
+
+/* ======================================================================
+   Base
+   ====================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);          /* the scene's canvas paints above this */
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: max(14px, var(--fs-m));
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+[hidden] { display: none !important; }
+img, svg, canvas { display: block; max-width: 100%; }
+
+/* Nothing may widen the page: on a phone that zooms the whole layout out.
+   clip, unlike hidden, leaves the sticky sections inside working. */
+main, .ft { overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, p, figure, dl, dd, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-weight: 500; }
+
+:focus-visible { outline: 2px solid var(--brand-green); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+
+.sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip {
+  position: fixed; left: 12px; top: 12px; z-index: 100;
+  padding: 10px 14px; background: var(--ink); color: #fff;
+  transform: translateY(-200%); transition: transform .3s var(--ease);
+}
+.skip:focus { transform: none; }
+
+/* ---------------------------------------------------------------- type */
+.label {
+  font-size: max(12px, var(--fs-m));
+  font-weight: 500;
+  letter-spacing: -.02em;
+  color: var(--muted);
+}
+
+.display {
+  font-size: var(--fs-d);
+  font-weight: 500;
+  line-height: .95;
+  letter-spacing: -.04em;
+}
+
+.body-xl {
+  font-size: max(16px, var(--fs-xl));
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+
+/* The scroll-filled headlines are split into characters by the script;
+   each character's opacity is driven by the scroll position. */
+[data-fill] .w { display: inline-block; white-space: nowrap; }
+[data-fill] .c { display: inline-block; }
+[data-fill] em { font-style: normal; color: var(--brand-green-ink); }
+
+/* The underlined text link: on hover the rule retracts to the right and
+   draws itself back in from the left. */
+.link {
+  position: relative;
+  display: inline-block;
+  padding-bottom: .4em;
+  font-size: max(12px, var(--fs-m));
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+.link::before, .link::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 1px; background: currentColor;
+  transition: transform .55s var(--ease);
+}
+.link::after { transform-origin: right; }
+.link::before { transform: scaleX(0); transform-origin: left; transition-delay: 0s; }
+.link:hover::after { transform: scaleX(0); }
+.link:hover::before { transform: scaleX(1); transition-delay: .18s; }
+
+/* Text that rolls up to a copy of itself on hover. */
+.roll { display: inline-block; height: 1.2em; overflow: hidden; line-height: 1.2; vertical-align: top; }
+.roll > span { display: block; transition: transform .6s var(--ease); }
+.roll > span::after { content: attr(data-t); display: block; }
+a:hover > .roll > span, button:hover > .roll > span { transform: translateY(-50%); }
+
+/* Reveal on entry: a small drop and scale, used by the figures and cards. */
+.js [data-reveal] {
+  opacity: 0;
+  scale: .96;
+  translate: 0 calc(var(--u) * .5);
+  transition: opacity 1.1s var(--ease-out), scale 1.4s var(--ease), translate 1.4s var(--ease);
+  transition-delay: calc(var(--d, 0) * 1s);
+}
+.js [data-reveal].is-in { opacity: 1; scale: 1; translate: 0 0; }
+
+/* ======================================================================
+   Header, arranged as v2's is and drawn in this page's own type: a clear
+   bar with the wordmark centred and a bracketed menu pill. Off-screen at
+   rest so the hero opens clear, in on the first scroll. The menu drops
+   from the top over a blurred page.
+   ====================================================================== */
+.hd {
+  position: fixed; inset: 0 0 auto; z-index: 40;
+  height: var(--hd);
+  pointer-events: none;
+  transition: transform .8s var(--ease);
+}
+.js .hd.is-hidden { transform: translateY(-101%); }
+.hd__bar { position: relative; height: 100%; transition: background-color .6s var(--ease-fade); }
+.hd.is-solid:not(.is-open) .hd__bar {
+  background: rgba(247, 247, 247, .92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.hd__brand, .hd__mono, .hd__menu { pointer-events: auto; }
+
+.hd__brand {
+  position: absolute; left: 50%; top: 0;
+  display: flex; align-items: center;
+  height: 100%;
+  translate: -50% 0;
+  transition: opacity .5s var(--ease-fade), visibility 0s;
+}
+.hd__word { font-family: var(--display); font-size: max(24px, calc(var(--hd) * .4)); font-weight: 400; line-height: 1; letter-spacing: -.01em; color: var(--ink); transition: color .6s var(--ease-fade); }
+.hd__mono {                                  /* stands in for the wordmark while the menu is open */
+  position: absolute; left: calc(var(--u) * .5); top: 50%;
+  translate: 0 -50%;
+  font-family: var(--display); font-size: max(30px, calc(var(--hd) * .5)); line-height: 1; color: var(--ink);
+  opacity: 0; visibility: hidden;
+  transition: opacity .4s var(--ease-fade), visibility 0s .4s;
+}
+/* The logo, with the Bull B: the bull keeps its gold, the letters take the
+   header's colour. While the menu is open the bull alone stands in for it. */
+.hd__logo { display: block; height: max(26px, calc(var(--hd) * .46)); width: auto; aspect-ratio: 557 / 124; color: var(--ink); transition: color .6s var(--ease-fade); }
+.hd__mono svg { display: block; height: max(30px, calc(var(--hd) * .5)); width: auto; aspect-ratio: 157 / 124; }
+
+/* Skip: past a long pinned section, from beside the menu button */
+.hd__skip {
+  position: absolute; right: calc(var(--u) * .5 + 56px); top: 50%;
+  translate: 6px -50%;
+  display: flex; align-items: center; gap: 7px;
+  height: 30px; padding: 0 12px 0 13px;
+  border-radius: 12px;
+  background: rgba(220, 220, 220, .62);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-family: var(--mono); font-size: 12px; letter-spacing: .02em; color: var(--ink);
+  opacity: 0; pointer-events: none;
+  transition: opacity .5s var(--ease-fade), translate .7s var(--ease), background .45s var(--ease-fade), color .6s var(--ease-fade);
+}
+.hd__skip svg { width: 10px; height: 10px; transition: translate .5s var(--ease); }
+.hd__skip.is-on { opacity: 1; translate: 0 -50%; pointer-events: auto; }
+.hd__skip:hover { background: rgba(202, 202, 202, .8); }
+.hd__skip:hover svg { translate: 0 2px; }
+.hd__skip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hd.is-open .hd__skip { opacity: 0; pointer-events: none; }
+.skip-veil { position: fixed; inset: 0; z-index: 39; background: var(--mist); opacity: 0; pointer-events: none; transition: opacity .24s var(--ease-fade); }
+.skip-veil.is-on { opacity: 1; }
+.hd.is-open .hd__brand { opacity: 0; visibility: hidden; transition: opacity .4s var(--ease-fade), visibility 0s .4s; }
+.hd.is-open .hd__mono { opacity: 1; visibility: visible; transition: opacity .6s var(--ease-fade) .12s, visibility 0s; }
+
+.hd__menu {
+  position: absolute; right: calc(var(--u) * .5); top: 50%;
+  translate: 0 -50%;
+  display: grid; place-items: center;
+  min-width: 46px; height: 30px; padding: 0 12px;
+  border-radius: 12px;
+  background: rgba(220, 220, 220, .62);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-family: var(--mono); font-size: 12px; letter-spacing: .02em; color: var(--ink);
+  transition: background .45s var(--ease-fade);
+}
+.hd__menu:hover { background: rgba(202, 202, 202, .8); }
+.hd__menu:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hd__m, .hd__x { grid-area: 1 / 1; transition: opacity .4s var(--ease-fade), scale .6s var(--ease), rotate .6s var(--ease); }
+.hd__x { width: 10px; height: 10px; opacity: 0; scale: .5; rotate: -90deg; }
+.hd.is-open .hd__m { opacity: 0; scale: .6; }
+.hd.is-open .hd__x { opacity: 1; scale: 1; rotate: 0deg; }
+
+/* The header's words (December 2026, the client's pick of three): the logo
+   to the left, the main pages in a row beside [M], numbered as the menu
+   numbers them, and a way to book. Once the page moves a frosted band holds
+   them; over a dark photograph it turns to smoked glass and the words turn
+   light. On a phone, four of the pages are even tabs under the logo, and
+   --hd counts their row, so everything that clears the header clears them.
+   The bar itself is --hd-bar tall. */
+.hd__bar { height: var(--hd-bar); }
+.hd__brand { left: calc(var(--u) * .5); translate: 0 0; }
+.hd__word { font-size: max(24px, calc(var(--hd-bar) * .4)); }
+.hd__mono { font-size: max(30px, calc(var(--hd-bar) * .5)); }
+.hd__logo { height: max(26px, calc(var(--hd-bar) * .46)); }
+.hd__mono svg { height: max(30px, calc(var(--hd-bar) * .5)); }
+
+.hd::before {                                /* the band, once the page moves */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: rgba(255, 255, 255, .62);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: 0 1px 0 rgba(10, 10, 10, .06);
+  opacity: 0;
+  transition: opacity .6s var(--ease-fade), background .6s var(--ease-fade);
+}
+.hd.is-moved:not(.is-open):not(.is-light)::before { opacity: 1; }
+.hd.is-light:not(.is-open)::before { opacity: 1; background: rgba(17, 17, 16, .34); box-shadow: 0 1px 0 rgba(255, 255, 255, .06); }
+.hd.is-solid:not(.is-open) .hd__bar { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+.hd__words {
+  position: absolute; top: 0; right: calc(var(--u) * .5 + 60px);
+  display: flex; align-items: center; gap: max(26px, 2.2vw);
+  height: var(--hd-bar);
+  pointer-events: auto;
+  transition: opacity .6s var(--ease-fade) .15s, visibility 0s;
+}
+.hd.is-open .hd__words { opacity: 0; visibility: hidden; transition: opacity .3s var(--ease-fade), visibility 0s .3s; }
+.hd__nav ul { display: flex; gap: max(22px, 1.95vw); counter-reset: hd-nav; }
+.hd__nav li { counter-increment: hd-nav; }
+.hd__nav a {
+  position: relative; display: flex; align-items: baseline; gap: 6px;
+  font-size: max(13.5px, .97vw); font-weight: 450; letter-spacing: -.005em; white-space: nowrap;
+  color: var(--ink);
+  transition: color .45s var(--ease-fade);
+}
+.hd__nav a::after {                          /* its number, before it */
+  content: counter(hd-nav, decimal-leading-zero); order: -1;
+  font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: .04em; color: var(--muted);
+  transition: color .45s var(--ease-fade);
+}
+.hd__nav a::before {                         /* the menu's gold dot, on hover and on the page you are on */
+  content: ""; position: absolute; left: 50%; bottom: -9px;
+  width: 4px; height: 4px; margin-left: -2px; border-radius: 50%;
+  background: var(--brand-green); scale: 0; transition: scale .5s var(--ease);
+}
+.hd__nav a:hover::before, .hd__nav a:focus-visible::before, .hd__nav a[aria-current]::before { scale: 1; }
+.hd__nav a:hover { color: var(--brand-green-ink); }
+.hd__book {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 34px; padding: 0 5px 0 15px;
+  border-radius: 999px; background: var(--ink); color: var(--paper);
+  font-size: 13px; font-weight: 500; letter-spacing: -.005em; white-space: nowrap;
+  transition: background .6s var(--ease-fade), color .6s var(--ease-fade);
+}
+.hd__book i { position: relative; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--brand-green); transition: scale .8s var(--ease); }
+.hd__book i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -4.5px; border-top: 1.3px solid var(--ink); border-right: 1.3px solid var(--ink); rotate: 45deg; transition: translate .6s var(--ease); }
+.hd__book:hover i { scale: 1.12; }
+.hd__book:hover i::after { translate: 1.5px 0; }
+.hd.is-light:not(.is-open) .hd__nav a { color: #f5f5f5; }
+.hd.is-light:not(.is-open) .hd__nav a::after { color: rgba(245, 245, 245, .55); }
+.hd.is-light:not(.is-open) .hd__nav a:hover { color: var(--brand-green); }
+.hd.is-light:not(.is-open) .hd__book { background: #f5f5f5; color: var(--ink); }
+.hd .hd__skip {                         /* in the bar, beside the logo: clear of the words and the page */
+  top: 50%; right: auto; translate: -6px -50%;
+  left: calc(var(--u) * .5 + max(26px, var(--hd-bar) * .46) * 4.49 + max(18px, var(--u) * .35));
+}
+.hd .hd__skip.is-on { translate: 0 -50%; }
+
+@media (min-width: 900px) and (max-width: 1099px) {
+  .hd__nav-wide { display: none; }
+  .hd__nav a::after { display: none; }
+}
+
+@media (max-width: 899px) {
+  .hd__brand { left: 5vw; }
+  .hd__words { position: static; display: block; height: 40px; padding: 0 5vw; }
+  .hd__book { display: none; }
+  .hd__nav ul { display: grid; grid-auto-flow: column; grid-template-columns: minmax(0, 1.4fr); grid-auto-columns: minmax(0, 1fr); gap: 0; height: 40px; border-top: 1px solid rgba(10, 10, 10, .08); }
+  .hd__nav-wide, .hd__nav-desk { display: none; }
+  .hd__nav a { justify-content: center; align-items: center; height: 40px; font-size: 13px; }
+  .hd__nav a::after { display: none; }
+  .hd__nav a::before { bottom: 5px; }
+  .hd__nav li + li a { box-shadow: -1px 0 0 0 rgba(10, 10, 10, .08); }
+  .hd.is-light:not(.is-open) .hd__nav ul { border-top-color: rgba(245, 245, 245, .14); }
+  .hd.is-light:not(.is-open) .hd__nav li + li a { box-shadow: -1px 0 0 0 rgba(245, 245, 245, .14); }
+  .hd .hd__skip { top: 50%; left: auto; right: calc(5vw + 54px); translate: 6px -50%; }
+  .hd .hd__skip.is-on { translate: 0 -50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hd::before, .hd__words, .hd__nav a, .hd__book { transition: none !important; }
+}
+
+/* The menu. */
+.sheet { position: fixed; inset: 0; z-index: 39; }
+.sheet__veil {
+  position: absolute; inset: 0;
+  background: rgba(38, 36, 33, .1);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  opacity: 0;
+  transition: opacity .7s var(--ease-fade);
+}
+.sheet__panel {
+  position: relative;
+  padding: calc(var(--hd-bar) + var(--u) * .5) var(--u) calc(var(--u) * .42);
+  background: var(--paper);
+  translate: 0 -100%;
+  transition: translate .9s var(--ease);
+}
+.sheet.is-open .sheet__veil { opacity: 1; }
+.sheet.is-open .sheet__panel { translate: 0 0; }
+/* The items set across the band in one row, each under its number; the
+   four offers in a second row under theirs. */
+.sheet__nav > ul { display: flex; justify-content: space-between; align-items: flex-start; column-gap: calc(var(--u) * .3); padding-bottom: calc(var(--u) * .78); counter-reset: nav; }
+.sheet__nav > ul > li { position: relative; counter-increment: nav; }
+.sheet__nav > ul > li::before {              /* its number, above it */
+  content: counter(nav, decimal-leading-zero);
+  display: block; margin-bottom: .9em;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--muted);
+}
+.sheet__nav ul ul { position: absolute; left: 0; top: 100%; display: flex; gap: 1.5em; margin-top: .85em; white-space: nowrap; }
+.sheet__nav a {
+  position: relative; display: inline-block;
+  font-family: var(--display); font-size: max(18px, 1.67vw); line-height: 1.1; letter-spacing: -.005em; white-space: nowrap;
+  transition: color .45s var(--ease-fade);
+}
+.sheet__nav ul ul a { font-size: max(15px, 1.11vw); color: var(--ink-2); }
+.sheet__nav ul ul a:hover { color: var(--ink); }
+.sheet__nav a::before {                      /* a gold dot on hover, and on the page you are on */
+  content: "";
+  position: absolute; left: -.75em; top: 50%;
+  width: 6px; height: 6px; margin-top: -3px;
+  border-radius: 50%;
+  background: var(--brand-green);
+  scale: 0;
+  transition: scale .5s var(--ease);
+}
+.sheet__nav ul ul a::before { left: -.7em; width: 5px; height: 5px; margin-top: -2.5px; }
+.sheet__nav a:hover::before, .sheet__nav a:focus-visible::before, .sheet__nav a[aria-current]::before { scale: 1; }
+.sheet__nav li { opacity: 0; translate: 0 10px; transition: opacity .5s var(--ease-out), translate .8s var(--ease); }
+.sheet.is-open .sheet__nav li { opacity: 1; translate: 0 0; transition-delay: calc(var(--i, 0) * 35ms + 180ms); }
+/* The foot: the time, the desk's email, and a way to book */
+.sheet__foot { position: relative; display: flex; align-items: center; gap: calc(var(--u) * .6); padding-top: calc(var(--u) * .36); }
+.sheet__foot::before {                       /* a hairline, drawn across as the band drops */
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--ease-fade);
+}
+.sheet.is-open .sheet__foot::before { transform: scaleX(1); transition: transform 1.4s var(--ease) .3s; }
+.sheet__foot > * { opacity: 0; translate: 0 8px; transition: opacity .4s var(--ease-out), translate .6s var(--ease); }
+.sheet.is-open .sheet__foot > * { opacity: 1; translate: 0 0; transition: opacity .9s var(--ease-out) .62s, translate 1.2s var(--ease) .62s; }
+.sheet__clock {
+  display: flex; gap: .6em;
+  font-family: var(--mono); font-size: 12px; letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+.sheet__clock span { color: var(--muted); }
+.sheet__mail { font-size: 13px; letter-spacing: -.005em; color: var(--ink-2); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .25em; transition: text-decoration-color .5s var(--ease-fade), color .5s var(--ease-fade); }
+.sheet__mail:hover { color: var(--ink); text-decoration-color: var(--brand-green); }
+.sheet__book {
+  display: inline-flex; align-items: center; gap: 14px;
+  height: 44px; margin-left: auto; padding: 0 7px 0 20px;
+  border-radius: 999px; background: var(--ink); color: var(--paper);
+  font-size: 13px; font-weight: 500; letter-spacing: -.005em;
+}
+.sheet__book i, .iv__book i { position: relative; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--brand-green); transition: scale .8s var(--ease); }
+.sheet__book i::after, .iv__book i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -6px; border-top: 1.4px solid var(--ink); border-right: 1.4px solid var(--ink); rotate: 45deg; transition: translate .6s var(--ease); }
+.sheet__book:hover i, .iv__book:hover i { scale: 1.12; }
+.sheet__book:hover i::after, .iv__book:hover i::after { translate: 2px 0; }
+
+/* ======================================================================
+   An invitation, set along a page: Mukarram, a line, and two ways to act,
+   booking a session or the store. Its rules draw across as it arrives.
+   ====================================================================== */
+.iv { padding: calc(var(--u) * 1.2) var(--u); background: var(--paper); }
+.iv__in {
+  position: relative;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: calc(var(--u) * .45);
+  padding: calc(var(--u) * .5) 0;
+}
+.iv__in::before, .iv__in::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; transform-origin: 0 50%; }
+.iv__in::before { top: 0; background: var(--ink); }
+.iv__in::after { bottom: 0; background: var(--line); }
+.iv__face { position: relative; width: calc(var(--u) * 1.05); min-width: 58px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--cream); }
+.iv__face img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.4s var(--ease); }
+.iv__face::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--brand-green); opacity: 0; transition: opacity .8s var(--ease-fade); }
+.iv:hover .iv__face img { scale: 1.06; }
+.iv:hover .iv__face::after { opacity: 1; }
+.iv__k { color: var(--brand-green-ink); }
+.iv__t { margin-top: .45em; font-family: var(--display); font-size: max(22px, 2.08vw); line-height: 1.05; letter-spacing: -.005em; color: var(--ink); text-wrap: balance; }
+.iv__acts { display: flex; align-items: center; gap: calc(var(--u) * .45); }
+.iv__book {
+  display: inline-flex; align-items: center; gap: 16px;
+  height: 52px; padding: 0 9px 0 24px;
+  border-radius: 999px; background: var(--ink); color: var(--paper);
+  font-size: 14px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap;
+}
+.iv__book i { width: 34px; height: 34px; }
+.iv__more { font-size: max(13px, .9vw); color: var(--ink-2); white-space: nowrap; }
+.js .iv__in::before, .js .iv__in::after { transform: scaleX(0); }
+.js .iv__face, .js .iv__words, .js .iv__acts { opacity: 0; translate: 0 14px; }
+.iv.is-in .iv__in::before, .iv.is-in .iv__in::after { transform: scaleX(1); transition: transform 1.6s var(--ease); }
+.iv.is-in .iv__in::after { transition-delay: .12s; }
+.iv.is-in .iv__face, .iv.is-in .iv__words, .iv.is-in .iv__acts { opacity: 1; translate: 0 0; transition: opacity 1s var(--ease-out) var(--d, .2s), translate 1.4s var(--ease) var(--d, .2s); }
+.iv.is-in .iv__words { --d: .3s; }
+.iv.is-in .iv__acts { --d: .42s; }
+
+/* a card's two ways on: ask about it, or buy it */
+.sv-card__acts { display: flex; flex-wrap: wrap; gap: .4em 1.6em; margin-top: 1.2em; }
+.sv-card .sv-card__acts .link { margin-top: 0; }
+.sv-card__buy { color: var(--ink-2); }
+
+
+/* ======================================================================
+   Meet the team: three portraits in black and white under a slight grain,
+   each leaning toward the pointer
+   ====================================================================== */
+.team { position: relative; padding: calc(var(--u) * 2.4) var(--u) calc(var(--u) * 2.3); background: var(--paper); text-align: center; }
+.team .display { margin-top: calc(var(--u) * .3); }
+.team__list {
+  display: grid;
+  grid-template-columns: repeat(3, calc(var(--u) * 4.2));
+  justify-content: center;
+  gap: calc(var(--u) * 1.1);
+  margin-top: calc(var(--u) * 1.5);
+}
+.person__photo {
+  position: relative;
+  aspect-ratio: 1;
+  clip-path: circle(50%);
+  background: var(--cream);
+}
+.person__photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 1.4s var(--ease); }
+.person:hover .person__photo img { scale: 1.06; }
+.person__photo::after {                     /* a slight film grain, overlaid */
+  content: "";
+  position: absolute; inset: -60px;
+  background: var(--grain);
+  mix-blend-mode: overlay;
+  opacity: .4;
+  pointer-events: none;
+}
+.team.is-live .person__photo::after { animation: grain .75s steps(1) infinite; }
+.team.is-live .person:nth-child(2) .person__photo::after { animation-delay: -.25s; }
+.team.is-live .person:nth-child(3) .person__photo::after { animation-delay: -.5s; }
+.person__name {
+  margin-top: calc(var(--u) * .45);
+  font-family: var(--display);
+  font-size: max(24px, var(--fs-card));
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.01em;
+}
+.person__role {
+  margin-top: .75em;
+  font-family: var(--mono);
+  font-size: max(11px, var(--fs-xs));
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* ======================================================================
+   The store: a pale band that a disc of Capital's Den's gold, grained like
+   the hero, floods from its foot as it reaches the middle of the screen.
+   The whole band is the link.
+   ====================================================================== */
+.store {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--hd) + var(--u) * .45) var(--u) calc(var(--u) * .7);
+  overflow: hidden;
+  background: var(--fog);
+  color: var(--ink);
+  text-align: center;
+}
+.store__link { position: absolute; inset: 0; z-index: 2; }
+.store__link:focus-visible { outline: 2px solid var(--ink); outline-offset: -10px; }
+.store__flood {
+  position: absolute; inset: 0; z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(130% 95% at 50% 42%, rgba(255, 232, 160, .16), rgba(122, 72, 0, .14)),
+    var(--brand-green);
+  clip-path: circle(0 at 50% 100%);
+  transition: clip-path 1.5s cubic-bezier(.6, .05, .25, 1);
+}
+.store.is-flooded .store__flood { clip-path: circle(112vmax at 50% 100%); }
+.store__flood::after {                      /* film grain, overlaid */
+  content: "";
+  position: absolute; inset: -60px;
+  background: var(--grain);
+  mix-blend-mode: overlay;
+  opacity: .75;
+}
+.store.is-live .store__flood::after { animation: grain .75s steps(1) infinite; }
+@keyframes grain {
+  0% { translate: 0 0; }
+  17% { translate: -34px 21px; }
+  33% { translate: 27px -40px; }
+  50% { translate: -12px 38px; }
+  67% { translate: 41px 9px; }
+  83% { translate: -45px -18px; }
+}
+.store__eyebrow, .store__shop {
+  font-family: var(--mono);
+  font-size: max(11px, var(--fs-s));
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.js .store__rise {
+  opacity: 0;
+  translate: 0 calc(var(--u) * .35);
+  transition: opacity 1.1s var(--ease-out), translate 1.4s var(--ease);
+  transition-delay: calc(var(--d, 0) * 1s);
+}
+.js .store.is-shown .store__rise { opacity: 1; translate: 0 0; }
+.store__eyebrow { align-self: start; }
+.store__shop { align-self: end; }
+.store__title {
+  align-self: center;
+  font-size: var(--fs-dx);
+  font-weight: 650;
+  line-height: .95;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+/* ======================================================================
+   Footer: laid out to waabi.ai's footer, measured from it (their rem is a
+   fixed 10px, so these are plain pixels), in this page's type, words and
+   logo. Behind it, a tunnel of gold drawn live: rectangles nested one
+   inside the next, their colours flowing outwards, the mouth leaning after
+   the pointer. The footer's inside slides up 200px into place as the page
+   reaches its end, and the words come in over the last quarter of that.
+   ====================================================================== */
+.ft { position: relative; overflow: clip; }
+.ft__slide { position: relative; width: 100%; background: var(--brand-green); color: #fff; }
+.ft__tunnel { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ft__slide::after {                          /* the page's grain, as on the store */
+  content: "";
+  position: absolute; inset: -60px;
+  background: var(--grain);
+  mix-blend-mode: overlay;
+  opacity: .55;
+  pointer-events: none;
+}
+.ft.is-live .ft__slide::after { animation: grain .75s steps(1) infinite; }
+.ft__in {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 64px;
+  height: 100%;
+  padding: 60px 0 30px;
+}
+.ft__row {
+  display: flex; flex-direction: column; gap: 30px;
+  width: calc(100% - 80px); max-width: 1234px; margin-inline: auto;
+}
+.ft__lede { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+.ft__title {                                /* "Success is relentless", on one line */
+  font-family: var(--sans); font-size: 24px; font-weight: 400; line-height: 1.1; letter-spacing: -.72px;
+  white-space: nowrap;
+}
+.ft__say { font-family: var(--sans); font-size: 14px; line-height: 1.4; letter-spacing: .28px; }
+.ft__say a { color: rgba(255, 255, 255, .6); text-decoration: underline; transition: color .45s var(--ease-fade); }
+.ft__say a:hover { color: #fff; }
+.ft__nav { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.ft__label, .ft__legal p:first-child {
+  font-family: var(--sans); font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: .22px;
+  color: rgba(255, 255, 255, .6);
+}
+.ft__nav li { height: 24.4px; }
+.ft__nav a {
+  display: inline-flex;
+  font-family: var(--sans); font-size: 20px; line-height: 24px; letter-spacing: -.6px;
+  transition: color .45s var(--ease-fade);
+}
+.ft__nav a:hover { color: rgba(255, 255, 255, .8); }
+.ft__round { display: flex; align-items: flex-start; gap: 12px; }
+.ft__round a {
+  display: flex; align-items: center; justify-content: center; flex: none;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: #fff; color: #000;
+}
+.ft__round svg { display: block; }
+.ft__mark { display: flex; align-items: center; justify-content: flex-start; width: 100%; height: 80px; }
+.ft__mark svg { display: block; width: 300px; height: 80px; }
+.ft__legal { order: 2; display: flex; flex-direction: column; gap: 8px; }
+.ft__legal p:last-child {
+  display: flex; gap: 12px;
+  font-family: var(--sans); font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: .22px;
+}
+.ft__legal a { transition: color .45s var(--ease-fade); }
+.ft__legal a:hover { color: rgba(255, 255, 255, .8); }
+@media (min-width: 768px) {
+  .ft__row { width: calc(100% - 14.306vw); }
+  .ft__title { font-size: 40px; letter-spacing: -1.2px; }
+  .ft__say { font-size: 15px; letter-spacing: .15px; }
+  .ft__label, .ft__legal p { font-size: 12px; letter-spacing: .24px; }
+}
+@media (min-width: 1024px) {
+  .ft__slide { height: 600px; }
+  .ft__in { gap: 0; padding: 80px 0; }
+  .ft__row { flex-direction: row; justify-content: space-between; gap: 0; }
+  .ft__row--end { align-items: flex-end; }
+  .ft__lede { flex: 0 1 684px; }
+  .ft__nav { flex: 0 1 325px; gap: 24px; }
+  .ft__round a { width: 50px; height: 50px; }
+  .ft__mark { order: 2; width: 526px; height: 140px; justify-content: flex-end; }
+  .ft__mark svg { width: 526px; height: 140px; }
+  .ft__legal { order: 1; }
+  .ft__legal p, .ft__legal p:first-child { font-size: 11px; letter-spacing: .22px; }
+  .ft__legal p:last-child { gap: 24px; }
+}
+
+/* ======================================================================
+   Cursor
+   ====================================================================== */
+.cursor { position: fixed; left: 0; top: 0; z-index: 91; pointer-events: none; opacity: 0; transition: opacity .5s var(--ease-fade); }
+.cursor.is-seen { opacity: 1; }
+.has-candle, .has-candle * { cursor: none !important; }
+/* the candle is drawn here (see Pointer, in the script) */
+.cursor-canvas { position: fixed; inset: 0; z-index: 90; width: 100%; height: 100%; pointer-events: none; }
+.cursor__disc {
+  position: absolute;
+  width: calc(var(--u) * 1.3); height: calc(var(--u) * 1.3);
+  margin: calc(var(--u) * -.65) 0 0 calc(var(--u) * -.65);
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--brand-green);
+  scale: 0;
+  transition: scale .7s var(--ease);
+}
+.cursor__disc span { font-size: max(10px, var(--fs-xs)); font-weight: 700; line-height: 1.15; letter-spacing: .05em; text-align: center; text-transform: uppercase; color: var(--ink); }
+.cursor.is-view .cursor__disc, .cursor.is-drag .cursor__disc, .cursor.is-shop .cursor__disc { scale: 1; }
+.cursor.is-shop .cursor__disc { background: var(--ink); }
+.cursor.is-shop .cursor__disc span { color: var(--fog); }
+.cursor.is-down .cursor__disc { scale: .86; }
+@media (hover: none), (pointer: coarse) { .cursor { display: none; } }
+
+
+/* ======================================================================
+   Beyond the homepage
+   ====================================================================== */
+
+/* Over a dark photograph the header's type turns light. */
+.hd__menu { transition: background .45s var(--ease-fade), color .6s var(--ease-fade); }
+.hd.is-light:not(.is-open) .hd__word { color: #f5f5f5; }
+.hd.is-light:not(.is-open) .hd__logo { color: #f5f5f5; }
+.hd.is-light:not(.is-open) .hd__skip { background: rgba(245, 245, 245, .16); color: #f5f5f5; }
+.hd.is-light:not(.is-open) .hd__skip:hover { background: rgba(245, 245, 245, .3); }
+.hd.is-light:not(.is-open) .hd__menu { background: rgba(245, 245, 245, .16); color: #f5f5f5; }
+.hd.is-light:not(.is-open) .hd__menu:hover { background: rgba(245, 245, 245, .3); }
+
+/* Statements: a label and one large sentence that fills in as it scrolls. */
+.statement { position: relative; padding: calc(var(--u) * 2) 0 calc(var(--u) * 2.67); text-align: center; }
+.statement .display { width: calc(var(--u) * 12); margin: calc(var(--u) * .5) auto 0; }
+
+/* Between pages, the new one wipes up over the old, which darkens as it
+   goes under: the offer panels' own move, at the scale of the page. */
+@view-transition { navigation: auto; }
+::view-transition-group(root) { animation-duration: 1.1s; }
+::view-transition-old(root) { animation: cd-under 1.1s cubic-bezier(.7, 0, .2, 1) both; }
+::view-transition-new(root) { animation: cd-over 1.1s cubic-bezier(.7, 0, .2, 1) both; }
+@keyframes cd-under { to { translate: 0 -12vh; filter: brightness(.3); } }
+@keyframes cd-over { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+@media (max-width: 899px) {
+  .hd__mono { left: 5vw; }
+  .hd__menu { right: 5vw; }
+  .hd__skip { right: auto; left: 5vw; translate: -6px -50%; }
+  .hd__skip.is-on { translate: 0 -50%; }
+  /* the menu in two columns, the offers' row wrapping under theirs */
+  .sheet__panel { padding: calc(var(--hd-bar) + 6vw) 6vw 6vw 9vw; }
+  .sheet__nav > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: 5.4vw 4vw; padding-bottom: 7vw; }
+  .sheet__nav > ul > li::before { display: none; }
+  .sheet__nav > ul > li:has(> ul) { grid-column: 1 / -1; }
+  .sheet__nav ul ul { position: static; flex-wrap: wrap; gap: 1.6vw 6vw; margin-top: 2.4vw; white-space: normal; }
+  .sheet__nav a { font-size: 6.6vw; }
+  .sheet__nav ul ul a { font-size: 4.6vw; }
+  .sheet__foot { flex-wrap: wrap; gap: 4vw 5vw; padding-top: 6vw; }
+  .sheet__book { order: -1; width: 100%; justify-content: space-between; height: 50px; margin: 0; font-size: 14px; }
+  .sheet__mail { margin-left: auto; }
+  .iv { padding: 10vw 5vw; }
+  .iv__in { grid-template-columns: auto minmax(0, 1fr); row-gap: 6vw; padding: 7vw 0; }
+  .iv__face { width: 16vw; }
+  .iv__t { font-size: 6.4vw; }
+  .iv__acts { grid-column: 1 / -1; flex-wrap: wrap; gap: 4vw 6vw; }
+  .iv__book { flex: 1 1 100%; justify-content: space-between; }
+  .statement { padding: calc(var(--u) * 3) 5vw; }
+  .statement .display { width: auto; }
+  .team { padding: 16vw 5vw 18vw; }
+  .team__list { grid-template-columns: minmax(0, 64vw); gap: 11vw; margin-top: 11vw; }
+  .person__name { font-size: 7.6vw; }
+  .store { padding: calc(var(--hd) + 6vw) 5vw 8vw; }
+  .store__title { font-size: 12.5vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal], .js .store__rise { opacity: 1; scale: 1; translate: 0 0; transform: none; transition: none; }
+  .store__flood { transition: none; }
+  .store.is-live .store__flood::after { animation: none; }
+  .team.is-live .person__photo::after { animation: none; }
+  .hd, .sheet__panel, .sheet__veil, .sheet__nav li, .sheet__foot > *, .sheet__foot::before { transition: none !important; }
+  .js .iv__in::before, .js .iv__in::after { transform: none; }
+  .js .iv__face, .js .iv__words, .js .iv__acts { opacity: 1; translate: 0 0; }
+  .person__photo img { transition: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* Capital's Den brand lockup */
+.cd-lockup { display: inline-flex; align-items: center; gap: .45em; }
+.cd-logo-img { display: block; border-radius: 50%; object-fit: cover; flex: none; }
+.hd__brand .cd-logo-img { width: max(30px, calc(var(--hd-bar) * .58)); height: max(30px, calc(var(--hd-bar) * .58)); }
+.hd__mono .cd-logo-img { width: max(34px, calc(var(--hd-bar) * .62)); height: max(34px, calc(var(--hd-bar) * .62)); }
+.cd-brand-name { word-spacing: .12em; font-family: var(--display); font-size: max(20px, calc(var(--hd-bar) * .34)); line-height: 1; letter-spacing: -.01em; color: var(--ink); white-space: nowrap; transition: color .6s var(--ease-fade); }
+.hd.is-light:not(.is-open) .cd-brand-name { color: #f5f5f5; }
+.ft__mark .cd-logo-img { width: 72px; height: 72px; }
+.ft__mark .cd-brand-name { color: #fff; font-size: 34px; }
+@media (min-width: 1024px) {
+  .ft__mark .cd-logo-img { width: 120px; height: 120px; }
+  .ft__mark .cd-brand-name { font-size: 54px; }
+}
+::selection { background: #16b364; color: #000; }
