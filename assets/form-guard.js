@@ -1,3 +1,15 @@
+/* Capital's Den community link: paste the real WhatsApp community invite
+   URL between the quotes below and every Join WhatsApp Community button
+   on the whole site will point to it. Leave empty until the real link
+   arrives; buttons then go to the contact page join section. */
+window.CD_WHATSAPP_COMMUNITY_URL = '';
+(function () {
+  var url = window.CD_WHATSAPP_COMMUNITY_URL;
+  if (!url) return;
+  document.querySelectorAll('a[href*="#join-community"]').forEach(function (a) {
+    a.href = url; a.target = '_blank'; a.rel = 'noopener';
+  });
+})();
 /* Static copy guard: forms are visual placeholders until connected to a backend. */
 (function () {
   if (window.fetch) {

@@ -229,3 +229,21 @@ body .panel__text .cd-svc-btn:hover { background: #16b364; color: #fff; }
 .cd-game__next { margin-top: 20px; padding: 13px 26px; border: 0; background: #fff; color: #0a0a0a; }
 .cd-game__note { margin-top: 22px; color: rgba(255,255,255,.78); line-height: 1.6; }
 .cd-game__note a { color: #16b364; font-weight: 700; }
+
+.cd-wa-float:focus-visible,.cd-game button:focus-visible{outline:3px solid #16b364;outline-offset:3px}
+.cd-game__bar{height:8px;border-radius:999px;background:rgba(255,255,255,.16);margin-top:16px;overflow:hidden}
+.cd-game__bar i{display:block;height:100%;width:0;background:#16b364;border-radius:999px;transition:width .4s ease}
+.cd-game__final{margin-top:24px;padding:22px;border-radius:16px;background:#fff;color:#0a0a0a;line-height:1.65}
+.cd-game__final h3{margin:0 0 8px;font-size:24px}
+.cd-game__final .cd-game__acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.cd-game__final a,.cd-game__restart{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none;cursor:pointer;font:inherit}
+.cd-game__final a{background:#0a0a0a;color:#fff}
+.cd-game__restart{background:transparent;color:#0a0a0a;border:1px solid rgba(10,10,10,.4)}
+.cd-joinbox{border:1px solid rgba(10,10,10,.16);border-radius:22px;padding:clamp(22px,4vw,40px);margin:28px 0;background:#f4f6f4}
+.cd-joinbox h3{margin:0 0 10px;font-size:clamp(22px,3vw,32px)}
+.cd-joinbox ul{margin:14px 0;padding-left:20px;line-height:1.8}
+.cd-joinbox .cd-joinbox__acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.cd-joinbox__btn{display:inline-block;background:#16b364;color:#fff;font-weight:700;padding:14px 26px;border-radius:999px;text-decoration:none}
+.cd-joinbox__alt{display:inline-block;border:1px solid rgba(10,10,10,.4);color:#0a0a0a;font-weight:700;padding:14px 26px;border-radius:999px;text-decoration:none}
+.cd-mentorline{max-width:72ch;line-height:1.7;margin:18px 0}
+@media (max-width:767px){.cd-game__trade button{flex:1}.cd-joinbox__btn,.cd-joinbox__alt{width:100%;text-align:center;box-sizing:border-box}}
