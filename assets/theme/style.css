@@ -187,7 +187,7 @@ body .hero__title, body .hero__aside, body .hero__scroll { z-index: 2; }
 @media (prefers-reduced-motion: reduce) { .cd-candles span { animation: none; } }
 /* T8 services panels */
 body .showcase .panel__title { font-size: min(8.6vw, 138px); }
-@media (max-width: 899px) { body .showcase .panel__title { font-size: 12.5vw; } }
+@media (max-width: 899px) { body .showcase .panel__title { font-size: 11vw; } }
 .cd-svc-kicker { font-family: var(--mono, monospace); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #0e7a43; margin-bottom: 10px; }
 body .panel__text .cd-svc-btn { display: inline-block; margin-top: 18px; padding: 12px 22px; border-radius: 999px; background: #0a0a0a; color: #fff; font-weight: 600; text-decoration: none; }
 body .panel__text .cd-svc-btn:hover { background: #16b364; color: #fff; }
@@ -247,3 +247,15 @@ body .panel__text .cd-svc-btn:hover { background: #16b364; color: #fff; }
 .cd-joinbox__alt{display:inline-block;border:1px solid rgba(10,10,10,.4);color:#0a0a0a;font-weight:700;padding:14px 26px;border-radius:999px;text-decoration:none}
 .cd-mentorline{max-width:72ch;line-height:1.7;margin:18px 0}
 @media (max-width:767px){.cd-game__trade button{flex:1}.cd-joinbox__btn,.cd-joinbox__alt{width:100%;text-align:center;box-sizing:border-box}}
+
+/* v5 responsive fixes: pill clear of footer/popup, nav room, hero links clear */
+.cd-wa-float { z-index: 54; padding: 9px 14px 9px 11px; font-size: 13px; gap: 7px; }
+.cd-wa-float svg { width: 20px; height: 20px; }
+body .ft__in.cd-ft { padding-bottom: 104px; }
+@media (max-width: 899px) { body .hero__aside { bottom: 84px; } }
+@media (max-width: 420px) {
+  body .hd__words { padding: 0 3vw; }
+  body .hd__nav ul { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-columns: minmax(0, 1fr); }
+  body .hd__nav a { font-size: 11.5px; letter-spacing: -.02em; gap: 3px; }
+}
+@media (max-width: 599px) { .cd-wa-float { padding: 8px 12px 8px 10px; font-size: 12px; } .cd-wa-float svg { width: 18px; height: 18px; } }
