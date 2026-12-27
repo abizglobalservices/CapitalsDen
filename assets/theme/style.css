@@ -260,12 +260,5 @@ body .ft__in.cd-ft { padding-bottom: 104px; }
 }
 @media (max-width: 599px) { .cd-wa-float { padding: 8px 12px 8px 10px; font-size: 12px; } .cd-wa-float svg { width: 18px; height: 18px; } }
 
-/* v6 footer background opacity 20% (Sardar 2026-12-28), text stays full opacity */
-body .ft__in.cd-ft { background: rgba(5, 54, 32, .20); color: #06281a; }
-body .cd-ft .cd-brand-name { color: #06281a; }
-.cd-ft__say { color: rgba(6, 40, 26, .94); }
-.cd-ft__social a, .cd-ft__list a, .cd-ft__end a { color: #06281a; }
-.cd-ft__social a { border-color: rgba(6, 40, 26, .6); }
-body .cd-ft .ft__label { color: rgba(6, 40, 26, .82); }
-.cd-ft__risk { color: rgba(6, 40, 26, .92); border-top-color: rgba(6, 40, 26, .35); }
-.cd-ft__end { color: rgba(6, 40, 26, .96); }
+/* v6/v7 footer background opacity 20% only (Sardar 2026-12-28): text colours stay original */
+body .ft__in.cd-ft { background: rgba(5, 54, 32, .20); }
