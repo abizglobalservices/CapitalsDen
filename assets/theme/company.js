@@ -7,7 +7,7 @@
      the path       carried sideways by the scroll, each stop lit as it
                     passes the reading line
      portraits      each opens round as it arrives, its gold behind it
-     the clock      the time in Newport Beach, the colon and the seconds
+     the clock      the time in Pakistan, the colon and the seconds
                     in gold
      the postcard   a topic, a note, a postmark, and the reader's own email
    ====================================================================== */
@@ -151,7 +151,7 @@
   /* ------------------------------------------------------------ the clock */
   const clocks = $$('[data-clock]');
   if (clocks.length) {
-    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
+    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Karachi', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
     const parts = clocks.map(c => ({ t: $('[data-t]', c), ap: $('[data-ap]', c), s: $('.clock__s i', c), key: '' }));
     let seen = true;
     new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting); if (seen) tick(); }).observe(clocks[0].closest('section') || clocks[0]);

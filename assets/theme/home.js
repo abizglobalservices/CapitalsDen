@@ -212,10 +212,10 @@
     },
   });
 
-  // The desk's time, in Newport Beach: the same clock as About and Contact
+  // The desk's time, in Pakistan: the same clock as About and Contact
   const clock = $('.sheet__clock time');
   let deskTime = null;
-  try { deskTime = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true }); } catch (e) { /* no time zones here: UTC, and it says so */ }
+  try { deskTime = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Karachi', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true }); } catch (e) { /* no time zones here: UTC, and it says so */ }
   const tickClock = () => {
     const d = new Date();
     clock.textContent = deskTime ? deskTime.format(d).replace(/\s+/g, ' ') : d.toISOString().slice(11, 19) + ' UTC';

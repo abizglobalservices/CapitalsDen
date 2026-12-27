@@ -140,3 +140,92 @@
   .ft__mark .cd-brand-name { font-size: 54px; }
 }
 ::selection { background: #16b364; color: #000; }
+
+/* ===== Capital's Den modifications v3 (T1-T18) ===== */
+/* T1 brand in hero display font (sans, as Trade Relentlessly) */
+body .cd-brand-name { font-family: var(--sans); font-weight: 600; letter-spacing: -.03em; word-spacing: .08em; }
+body .ft__mark .cd-brand-name, body .cd-ft .cd-brand-name { color: #fff; }
+/* T4 nav badge + spacing */
+body .hd__nav ul { gap: max(16px, 1.5vw); }
+.cd-soon { display: inline-block; vertical-align: super; margin-left: 4px; padding: 2px 7px; border-radius: 999px; background: #e42313; color: #fff; font-family: var(--mono, monospace); font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4; }
+.sheet__nav .cd-soon { vertical-align: middle; }
+body .sheet__join { display: inline-flex; margin-top: 10px; padding: 10px 18px; border-radius: 999px; background: #16b364; color: #fff; font-weight: 600; font-size: 14px; }
+@media (max-width: 600px) { body .hd__nav a { font-size: 11.5px; } body .hd__nav .cd-soon { display: none; } }
+/* T2 footer */
+body .ft__slide { height: auto; }
+body .ft__in.cd-ft { position: relative; z-index: 1; display: block; width: min(1240px, calc(100% - 10vw)); margin: 0 auto; padding: 56px 40px 34px; color: #fff; background: rgba(5, 54, 32, .86); border-radius: 24px; }
+.cd-ft__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 36px; }
+.cd-ft .cd-logo-img { width: 56px; height: 56px; }
+.cd-ft .cd-brand-name { font-size: 26px; }
+.cd-ft__say { margin-top: 16px; max-width: 34ch; font-size: 14.5px; line-height: 1.55; color: rgba(255,255,255,.88); }
+.cd-ft__social { margin-top: 16px; }
+.cd-ft__social a, .cd-ft__list a { color: #fff; text-decoration: none; }
+.cd-ft__social a { display: inline-block; padding: 9px 16px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; font-weight: 600; font-size: 13.5px; }
+.cd-ft__social a:hover, .cd-ft__list a:hover { text-decoration: underline; }
+body .cd-ft .ft__label { color: rgba(255,255,255,.75); text-transform: uppercase; letter-spacing: .12em; font-size: 11.5px; font-weight: 700; margin-bottom: 14px; }
+.cd-ft__list { list-style: none; display: grid; gap: 10px; font-size: 15px; line-height: 1.4; }
+.cd-ft__risk { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.3); font-size: 12.5px; line-height: 1.65; color: rgba(255,255,255,.82); }
+.cd-ft__end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; margin-top: 18px; font-size: 13px; color: rgba(255,255,255,.9); }
+.cd-ft__end a { color: #fff; margin-right: 16px; }
+@media (max-width: 1023px) { .cd-ft__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 599px) { .cd-ft__grid { grid-template-columns: 1fr; gap: 28px; } body .ft__in.cd-ft { padding: 40px 22px 92px; } }
+/* T3 floating WhatsApp */
+.cd-wa-float { position: fixed; right: 16px; bottom: 16px; z-index: 70; display: inline-flex; align-items: center; gap: 9px; padding: 12px 18px 12px 14px; border-radius: 999px; background: #16b364; color: #fff; font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: -.01em; text-decoration: none; box-shadow: 0 14px 34px rgba(10,10,10,.28); }
+.cd-wa-float svg { width: 24px; height: 24px; flex: none; }
+.cd-wa-float:hover { background: #0e7a43; }
+.cd-wa-float:focus-visible { outline: 3px solid #0a0a0a; outline-offset: 2px; }
+@media (max-width: 599px) { .cd-wa-float { right: 12px; bottom: 12px; padding: 10px 14px 10px 11px; font-size: 12.5px; } .cd-wa-float svg { width: 21px; height: 21px; } }
+/* T6 hero: lighter ground + subtle candlesticks */
+body .hero::before { content: ""; position: absolute; inset: 0; background: rgba(255,255,255,.38); pointer-events: none; }
+body .hero__title, body .hero__aside, body .hero__scroll { z-index: 2; }
+.cd-candles { position: absolute; right: 4vw; bottom: 12vh; z-index: 1; display: flex; align-items: flex-end; gap: 7px; height: 34vh; opacity: .34; pointer-events: none; }
+.cd-candles span { position: relative; width: 9px; height: var(--h); border-radius: 2px; background: #16b364; transform-origin: 50% 100%; animation: cd-candle 3.6s ease-in-out var(--d) infinite alternate; }
+.cd-candles span.down { background: #e42313; }
+.cd-candles span::before { content: ""; position: absolute; left: 50%; top: -16%; width: 2px; height: 132%; margin-left: -1px; background: inherit; opacity: .65; }
+@keyframes cd-candle { from { transform: scaleY(.82); } to { transform: scaleY(1.08); } }
+@media (max-width: 899px) { .cd-candles { right: 5vw; bottom: 16vh; height: 24vh; gap: 5px; opacity: .26; } .cd-candles span { width: 6px; } }
+@media (prefers-reduced-motion: reduce) { .cd-candles span { animation: none; } }
+/* T8 services panels */
+body .showcase .panel__title { font-size: min(8.6vw, 138px); }
+@media (max-width: 899px) { body .showcase .panel__title { font-size: 12.5vw; } }
+.cd-svc-kicker { font-family: var(--mono, monospace); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #0e7a43; margin-bottom: 10px; }
+body .panel__text .cd-svc-btn { display: inline-block; margin-top: 18px; padding: 12px 22px; border-radius: 999px; background: #0a0a0a; color: #fff; font-weight: 600; text-decoration: none; }
+body .panel__text .cd-svc-btn:hover { background: #16b364; color: #fff; }
+.cd-hub-teaser { text-align: center; margin: 26px auto 0; font-size: 16px; }
+.cd-join-link { margin-left: 18px; font-weight: 600; }
+.cd-book-join { margin-top: 16px; font-weight: 600; }
+/* Join community section (contact / hub) */
+.cd-join { width: min(1240px, calc(100% - 10vw)); margin: 0 auto; padding: 72px 0; }
+.cd-join .sv-body { max-width: 62ch; margin-top: 16px; }
+.cd-join__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 26px; }
+.cd-join__btn { display: inline-block; padding: 14px 26px; border-radius: 999px; background: #16b364; color: #fff; font-weight: 700; text-decoration: none; }
+.cd-join__btn:hover { background: #0e7a43; }
+/* New pages: Traders Hub + Trading Game */
+.cd-page { width: min(1240px, calc(100% - 10vw)); margin: 0 auto; padding: calc(var(--hd, 90px) + 56px) 0 90px; }
+.cd-page__kicker { font-family: var(--mono, monospace); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #0e7a43; }
+.cd-page h1 { font-family: var(--sans); font-size: clamp(42px, 7vw, 92px); font-weight: 600; line-height: .98; letter-spacing: -.035em; margin: 14px 0 20px; }
+.cd-page__lede { max-width: 64ch; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.55; }
+.cd-cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 44px; }
+.cd-card { border: 1px solid rgba(10,10,10,.16); border-radius: 18px; padding: 26px; background: #fff; }
+.cd-card h2, .cd-card h3 { font-size: 24px; letter-spacing: -.02em; margin-bottom: 10px; }
+.cd-card p { line-height: 1.6; }
+.cd-card .cd-meta { font-family: var(--mono, monospace); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #0e7a43; font-weight: 700; margin-bottom: 12px; }
+@media (max-width: 767px) { .cd-cards { grid-template-columns: 1fr; } }
+.cd-game { margin-top: 40px; border: 1px solid rgba(10,10,10,.16); border-radius: 22px; padding: clamp(22px, 4vw, 44px); background: #0a0a0a; color: #fff; }
+.cd-game__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-family: var(--mono, monospace); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+.cd-game h2 { font-size: clamp(26px, 3.6vw, 42px); letter-spacing: -.025em; line-height: 1.12; margin: 20px 0 12px; }
+.cd-game__event { line-height: 1.65; color: rgba(255,255,255,.88); max-width: 68ch; }
+.cd-game__q { margin-top: 22px; font-weight: 700; }
+.cd-game__opts { display: grid; gap: 10px; margin-top: 14px; }
+.cd-game__opts button, .cd-game__trade button, .cd-game__next { cursor: pointer; border-radius: 999px; font: inherit; font-weight: 700; }
+.cd-game__opts button { text-align: left; padding: 14px 20px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; }
+.cd-game__opts button[aria-pressed="true"] { background: #fff; color: #0a0a0a; }
+.cd-game__trade { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.cd-game__trade button { padding: 15px 34px; border: 0; font-size: 17px; }
+.cd-game__buy { background: #16b364; color: #fff; }
+.cd-game__sell { background: #e42313; color: #fff; }
+.cd-game__result { margin-top: 24px; padding: 20px; border-radius: 16px; background: rgba(255,255,255,.09); line-height: 1.65; }
+.cd-game__result:empty { display: none; }
+.cd-game__next { margin-top: 20px; padding: 13px 26px; border: 0; background: #fff; color: #0a0a0a; }
+.cd-game__note { margin-top: 22px; color: rgba(255,255,255,.78); line-height: 1.6; }
+.cd-game__note a { color: #16b364; font-weight: 700; }

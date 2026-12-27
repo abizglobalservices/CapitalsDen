@@ -34,10 +34,10 @@
     if (e.isIntersecting) { e.target.classList.add('is-in'); o.unobserve(e.target); }
   }), { rootMargin: '0px 0px -18% 0px', threshold: .2 }).observe(prog);
 
-  // the time at the desk, in Newport Beach
+  // the time at the desk, in Pakistan
   const deskTime = $$('[data-desk-time]');
   if (deskTime.length) {
-    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'long', hour: 'numeric', minute: '2-digit' });
+    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Karachi', weekday: 'long', hour: 'numeric', minute: '2-digit' });
     const tick = () => { const t = fmt.format(new Date()).replace(' AM', ' am').replace(' PM', ' pm'); deskTime.forEach(el => { el.textContent = t; }); };
     tick();
     setInterval(tick, 15000);
@@ -170,7 +170,7 @@
         const when = [picked(form, 'days').join(' or '), picked(form, 'times').join(', ').toLowerCase()].filter(Boolean).join(', ') || 'Any time';
         const lines = [
           `I would like to book: ${what}.`,
-          `When suits me: ${when} (Pacific time).`,
+          `When suits me: ${when} (Pakistan Time (PKT)).`,
           '',
           `Name: ${name}`, `Phone: ${val(form, 'phone')}`
         ];
@@ -180,7 +180,7 @@
         return {
           subject: `Session request: ${label}, from ${name}`,
           text: lines.join('\n'),
-          rows: [['For', what], ['When', when + ', Pacific time'], ['Name', name], ['Phone', val(form, 'phone')]]
+          rows: [['For', what], ['When', when + ', Pakistan Time (PKT)'], ['Name', name], ['Phone', val(form, 'phone')]]
             .concat(val(form, 'email') ? [['Email', val(form, 'email')]] : [])
             .concat(val(form, 'message') ? [['Your note', val(form, 'message')]] : []),
         };
