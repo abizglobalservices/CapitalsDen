@@ -68,3 +68,32 @@ window.CD_WHATSAPP_COMMUNITY_URL = '';
     }
   }, true);
 })();
+/* Capital's Den social links: paste each real profile URL between its
+   quotes below and that name becomes a link everywhere it appears.
+   Leave empty until the real link arrives; the name then shows as
+   plain text, no fake link. */
+window.CD_SOCIAL_LINKS = { linkedin: '', instagram: '', youtube: '', facebook: '' };
+(function () {
+  var links = window.CD_SOCIAL_LINKS || {};
+  document.querySelectorAll('[data-cd-social]').forEach(function (el) {
+    var url = links[el.getAttribute('data-cd-social')];
+    if (!url) return;
+    var a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = el.textContent;
+    el.replaceWith(a);
+  });
+})();
+/* Simple tabs for workspace/onboarding sections. */
+(function () {
+  document.querySelectorAll('[data-cd-tabs]').forEach(function (box) {
+    var tabs = box.querySelectorAll('[data-cd-tab]');
+    var panels = box.querySelectorAll('[data-cd-panel]');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+        panels.forEach(function (p) { p.hidden = p.getAttribute('data-cd-panel') !== tab.getAttribute('data-cd-tab'); });
+      });
+    });
+  });
+})();
