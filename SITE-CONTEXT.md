@@ -1,0 +1,37 @@
+# Site Context, is site ki pakki maloomat
+
+Ye file har round ke baad update hogi. Nayi chat pehle ye parhegi, taake client ki baat dobara samajhne mein ghalti na ho.
+
+## Site
+Naam: Capital's Den
+Live link: https://abizglobalservices.github.io/CapitalsDen/?v=8
+Repo: github.com/abizglobalservices/CapitalsDen, local ~/workspace/bullionite/site
+Platform/hosting: GitHub Pages, branch main, root. Front-end static copy, forms disabled (form-guard.js), backend nahi.
+Deploy tareeqa: branch par kaam, merge main, push, unified stamp ?v=N har asset par, live verify.
+
+## Pakki values, ye kabhi guess nahi hongi
+Phone/WhatsApp: asal community link baaki, form-guard.js CD_WHATSAPP_COMMUNITY_URL khaali hai.
+Email: info@capitalsden.com
+Address: contact page par Newport address Sardar ke faislay par barkarar.
+Qeematain: store visual catalogue, payment route faisla baaki.
+Naam aur titles: Mukarram Mawjood, Founder, Head of Trading and Mentor. Journey September 2023, gold, silver, crude oil, company stocks.
+Social: LinkedIn, Instagram Reels, YouTube, Facebook Page sirf naam, asal links baaki, form-guard.js CD_SOCIAL_LINKS ek jagah.
+
+## Pages aur sections ka naqsha
+- Menu tarteeb: About, Our Services, Trading Game (Soon), Traders Hub, Blog, Contact, Book a Call.
+- 4 services: Trading Simulator Game, FX & 1-on-1 Mentorship, PMEX Account Opening, PSX Account Opening.
+- Book a Call 10 minutes, Pakistan Time (PKT), booking options 5: Inquiry, For collaboration and promotion, Open free demo account, Open PMEX account, Open PSX account.
+- Book heading asal: "Trade with a plan, not a guess."
+- Footer: About, Platforms (MetaTrader 5 sirf naam), Quick Links sirf 4, Support info@capitalsden.com, risk disclaimer. Footer background opacity 20%, text rang original safed.
+- Traders Hub: sessions, crypto, workspace tabs, Technical Summary Matrix demo snapshot (sample values, live nahi), Regulated Onboarding 3 steps PMEX/PSX checklist.
+
+## Faislay jo ho chuke hain
+- 2026-12-28 Sardar: info@capitalsden.com hi rahega, community link later, Platforms sirf naam, booking options 5, trading game later, contact Newport address rehne do.
+- 2026-12-28 Sardar: footer section opacity sirf 20%, text ka colour change mana hai.
+- 2026-12-28 Sardar: Change Control System har website chat mein, jaali pehle phir kaam.
+- 2026-12-28 Sardar: "do it and do partly ones", Antigravity terminal hisay aur heading ghalti ?v=8 mein.
+
+## Ghaltiyon ka record
+- Footer opacity round mein text rang khud se gehra hara kar diya tha, Sardar ne mana kiya. Sirf jo kaha jaye wohi badlo.
+- Book heading "Try it with a plan" ghalat suna gaya tha, asal "Trade with a plan" hai, screen frame se pakra gaya.
+- Antigravity terminal ke 4 hisay pehle round mein miss hue thay, video dobara frame check se mile. Screen par dikhayi cheez bhi change list mein aati hai.
