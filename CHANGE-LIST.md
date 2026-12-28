@@ -10,10 +10,10 @@ Sirf ye files/sections chhooyenge:
 - saaray 195 HTML footer social line (C01 chaar naam) aur stamp ?v=8 se ?v=9
 - index.html (C02 doosri service card, C04 store Coming Soon label)
 - assets/theme/style.css (C01 social names spacing, C03 panel plant hide,
-  C04 Coming Soon label styling; footer opacity 20% text safed barkarar)
+  C08 card height, C09 matrix scroll; footer opacity 20% text safed barkarar)
 - book/index.html (C05 options exact naam + FAQ option naam, C06 fields,
   C07 submit button)
-- traders-hub/index.html sirf verify, fix style.css mein (C09)
+- traders-hub/index.html (C05 option naam note, C09 verify; fix style.css mein)
 - CHANGE-LIST.md, SITE-CONTEXT.md
 Is se bahar kuch nahi: menu tarteeb, footer opacity 20% text rang
 original safed, info@capitalsden.com, Platforms sirf naam, booking
