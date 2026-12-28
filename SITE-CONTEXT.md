@@ -15,12 +15,12 @@ Email: info@capitalsden.com
 Address: contact page par Newport address Sardar ke faislay par barkarar.
 Qeematain: store visual catalogue, payment route faisla baaki.
 Naam aur titles: Mukarram Mawjood, Founder, Head of Trading and Mentor. Journey September 2023, gold, silver, crude oil, company stocks.
-Social: LinkedIn, Instagram Reels, YouTube, Facebook Page sirf naam, asal links baaki, form-guard.js CD_SOCIAL_LINKS ek jagah.
+Social footer chaar naam: LinkedIn, Facebook, Instagram, YouTube sirf naam, asal links baaki, form-guard.js CD_SOCIAL_LINKS ek jagah.
 
 ## Pages aur sections ka naqsha
 - Menu tarteeb: About, Our Services, Trading Game (Soon), Traders Hub, Blog, Contact, Book a Call.
 - 4 services: Trading Simulator Game, FX & 1-on-1 Mentorship, PMEX Account Opening, PSX Account Opening.
-- Book a Call 10 minutes, Pakistan Time (PKT), booking options 5: Inquiry, For collaboration and promotion, Open free demo account, Open PMEX account, Open PSX account.
+- Book a Call 10 minutes, Pakistan Time (PKT), booking options 5: Inquiry, For collaboration and promotion, Open free demo account, Open Pakistan Mercantile Exchange account, Open Pakistan Stock Exchange account.
 - Book heading asal: "Trade with a plan, not a guess."
 - Footer: About, Platforms (MetaTrader 5 sirf naam), Quick Links sirf 4, Support info@capitalsden.com, risk disclaimer. Footer background opacity 20%, text rang original safed.
 - Traders Hub: sessions, crypto, workspace tabs, Technical Summary Matrix demo snapshot (sample values, live nahi), Regulated Onboarding 3 steps PMEX/PSX checklist.
@@ -35,3 +35,13 @@ Social: LinkedIn, Instagram Reels, YouTube, Facebook Page sirf naam, asal links 
 - Footer opacity round mein text rang khud se gehra hara kar diya tha, Sardar ne mana kiya. Sirf jo kaha jaye wohi badlo.
 - Book heading "Try it with a plan" ghalat suna gaya tha, asal "Trade with a plan" hai, screen frame se pakra gaya.
 - Antigravity terminal ke 4 hisay pehle round mein miss hue thay, video dobara frame check se mile. Screen par dikhayi cheez bhi change list mein aati hai.
+
+## Round ?v=9, 2026-12-28
+- Audio recheck miss lagay: footer socials chaar naam, doosri service
+  Forex Trading CFDs, services peeche phool patte hatay, store Coming
+  Soon label, booking options exact lambay naam, book fields active
+  phone/WhatsApp/main query, submit button Book a Call.
+- Responsive fix: home 320 four-facts card overlap, hub 393 matrix
+  table side scroll.
+- Partly baqi: community/social asal links, Trading Game tafseel,
+  Traders Hub APIs/charts tafseel, mentor tafseel, asal FAQs.

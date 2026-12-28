@@ -307,3 +307,16 @@ body .ft__in.cd-ft { background: rgba(5, 54, 32, .20); }
 .cd-ft__social--names span,.cd-ft__social--names a{display:inline-block;padding:9px 16px;border:1px solid rgba(255,255,255,.55);border-radius:999px;font-weight:600;font-size:13.5px;color:#fff;text-decoration:none}
 .cd-ft__social--names a:hover{text-decoration:underline}
 @media(max-width:767px){.cd-stats,.cd-steps{grid-template-columns:1fr}.cd-stat{padding:20px 22px}}
+
+/* v9 C01: footer social names chaar, spacing */
+.cd-ft__social--names{display:flex;flex-wrap:wrap;gap:8px}
+/* v9 C03: chaar services ke peeche phool patte hataye, panel animation barkarar */
+.showcase .panel__plant{display:none}
+
+/* v9 C08: 320 par four-facts card text overlap fix, card height auto */
+@media (max-width:480px){.bcards .bcard{height:auto;min-height:46vw}}
+/* v9 C09: matrix table mobile par poori parhi jaye, side scroll */
+.cd-tabpanel{min-width:0}
+.cd-tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cd-matrix{min-width:520px}
+@media (max-width:480px){.cd-matrix{font-size:13.5px}.cd-matrix th,.cd-matrix td{padding:10px 9px}}
