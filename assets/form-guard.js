@@ -2,13 +2,17 @@
    URL between the quotes below and every Join WhatsApp Community button
    on the whole site will point to it. Leave empty until the real link
    arrives; buttons then go to the contact page join section. */
-window.CD_WHATSAPP_COMMUNITY_URL = '';
+window.CD_WHATSAPP_COMMUNITY_URL = 'https://chat.whatsapp.com/LNNUajKDKimLR6Cjjtjvij';
 (function () {
   var url = window.CD_WHATSAPP_COMMUNITY_URL;
   if (!url) return;
-  document.querySelectorAll('a[href*="#join-community"]').forEach(function (a) {
-    a.href = url; a.target = '_blank'; a.rel = 'noopener';
-  });
+  function apply() {
+    document.querySelectorAll('a[href*="#join-community"], #join-community a[href^="mailto:"]').forEach(function (a) {
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
+  else apply();
 })();
 /* Static copy guard: forms are visual placeholders until connected to a backend. */
 (function () {
