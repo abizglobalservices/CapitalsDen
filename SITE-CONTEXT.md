@@ -4,13 +4,13 @@ Ye file har round ke baad update hogi. Nayi chat pehle ye parhegi, taake client 
 
 ## Site
 Naam: Capital's Den
-Live link: https://abizglobalservices.github.io/CapitalsDen/?v=8
+Live link: https://abizglobalservices.github.io/CapitalsDen/?v=10
 Repo: github.com/abizglobalservices/CapitalsDen, local ~/workspace/bullionite/site
 Platform/hosting: GitHub Pages, branch main, root. Front-end static copy, forms disabled (form-guard.js), backend nahi.
 Deploy tareeqa: branch par kaam, merge main, push, unified stamp ?v=N har asset par, live verify.
 
 ## Pakki values, ye kabhi guess nahi hongi
-Phone/WhatsApp: asal community link baaki, form-guard.js CD_WHATSAPP_COMMUNITY_URL khaali hai.
+Phone/WhatsApp: asal community invite link https://chat.whatsapp.com/LNNUajKDKimLR6Cjjtjvij form-guard.js CD_WHATSAPP_COMMUNITY_URL mein laga hai (?v=10, Sardar ne 2026-12-28 diya). Saaray Join buttons, floating pill aur contact join button isi par nayi tab mein jatay hain.
 Email: info@capitalsden.com
 Address: contact page par Newport address Sardar ke faislay par barkarar.
 Qeematain: store visual catalogue, payment route faisla baaki.
@@ -45,3 +45,11 @@ Social footer chaar naam: LinkedIn, Facebook, Instagram, YouTube sirf naam, asal
   table side scroll.
 - Partly baqi: community/social asal links, Trading Game tafseel,
   Traders Hub APIs/charts tafseel, mentor tafseel, asal FAQs.
+
+## Round ?v=10, 2026-12-28
+- Sardar ne asal WhatsApp Community invite link diya, form-guard.js
+  slot mein laga. Pill script ke baad aata tha is liye rewrite DOM
+  tayyar honay par chalta hai, contact join mailto button bhi isi
+  link par jata hai.
+- Partly baqi: social asal links, Trading Game tafseel, Traders Hub
+  APIs/charts tafseel, mentor tafseel, asal FAQs.
