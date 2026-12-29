@@ -4,18 +4,18 @@ Ye file har round ke baad update hogi. Nayi chat pehle ye parhegi, taake client 
 
 ## Site
 Naam: Capital's Den
-Live link: https://abizglobalservices.github.io/CapitalsDen/?v=10
+Live link: https://abizglobalservices.github.io/CapitalsDen/?v=11
 Repo: github.com/abizglobalservices/CapitalsDen, local ~/workspace/bullionite/site
 Platform/hosting: GitHub Pages, branch main, root. Front-end static copy, forms disabled (form-guard.js), backend nahi.
 Deploy tareeqa: branch par kaam, merge main, push, unified stamp ?v=N har asset par, live verify.
 
 ## Pakki values, ye kabhi guess nahi hongi
-Phone/WhatsApp: asal community invite link https://chat.whatsapp.com/LNNUajKDKimLR6Cjjtjvij form-guard.js CD_WHATSAPP_COMMUNITY_URL mein laga hai (?v=10, Sardar ne 2026-12-28 diya). Saaray Join buttons, floating pill aur contact join button isi par nayi tab mein jatay hain.
+Phone/WhatsApp: asal community invite link https://chat.whatsapp.com/LNNUajKDKimLR6Cjjtjvij form-guard.js CD_WHATSAPP_COMMUNITY_URL mein laga hai (?v=11, Sardar ne 2026-12-28 diya). Saaray Join buttons, floating pill aur contact join button isi par nayi tab mein jatay hain.
 Email: info@capitalsden.com
 Address: contact page par Newport address Sardar ke faislay par barkarar.
 Qeematain: store visual catalogue, payment route faisla baaki.
 Naam aur titles: Mukarram Mawjood, Founder, Head of Trading and Mentor. Journey September 2023, gold, silver, crude oil, company stocks.
-Social footer chaar naam: LinkedIn, Facebook, Instagram, YouTube sirf naam, asal links baaki, form-guard.js CD_SOCIAL_LINKS ek jagah.
+Social footer paanch naam: LinkedIn, Facebook, Instagram, YouTube, Twitter sirf naam, asal links baaki, form-guard.js CD_SOCIAL_LINKS ek jagah.
 
 ## Pages aur sections ka naqsha
 - Menu tarteeb: About, Our Services, Trading Game (Soon), Traders Hub, Blog, Contact, Book a Call.
@@ -46,7 +46,7 @@ Social footer chaar naam: LinkedIn, Facebook, Instagram, YouTube sirf naam, asal
 - Partly baqi: community/social asal links, Trading Game tafseel,
   Traders Hub APIs/charts tafseel, mentor tafseel, asal FAQs.
 
-## Round ?v=10, 2026-12-28
+## Round ?v=11, 2026-12-28
 - Sardar ne asal WhatsApp Community invite link diya, form-guard.js
   slot mein laga. Pill script ke baad aata tha is liye rewrite DOM
   tayyar honay par chalta hai, contact join mailto button bhi isi
