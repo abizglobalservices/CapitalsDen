@@ -94,6 +94,9 @@ window.CD_SOCIAL_LINKS = { linkedin: '', instagram: '', youtube: '', facebook: '
    is visible. One automatic retry if no iframe appears. */
 (function () {
   function loadLazy(panel) {
+    panel.querySelectorAll('iframe[data-cd-tv-frame]').forEach(function (f) {
+      if (!f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-cd-tv-frame'));
+    });
     panel.querySelectorAll('script[data-cd-tv-lazy]').forEach(function (ph) {
       var s = document.createElement('script');
       s.type = 'text/javascript'; s.async = true;
