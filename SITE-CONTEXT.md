@@ -4,7 +4,7 @@ Ye file har round ke baad update hogi. Nayi chat pehle ye parhegi, taake client 
 
 ## Site
 Naam: Capital's Den
-Live link: https://abizglobalservices.github.io/CapitalsDen/?v=13
+Live link: https://abizglobalservices.github.io/CapitalsDen/?v=14
 Repo: github.com/abizglobalservices/CapitalsDen, local ~/workspace/bullionite/site
 Platform/hosting: GitHub Pages, branch main, root. Front-end static copy, forms disabled (form-guard.js), backend nahi.
 Deploy tareeqa: branch par kaam, merge main, push, unified stamp ?v=N har asset par, live verify.
