@@ -17,8 +17,8 @@
   const book = $('.hd__book');
   if (book) {
     book.href = '#book';
-    book.innerHTML = '<span class="hd__book-l">Book Free Session</span><span class="hd__book-s" aria-hidden="true">Book</span><i aria-hidden="true"></i>';
-    book.setAttribute('aria-label', 'Book Free Session');
+    book.innerHTML = '<span class="hd__book-l">Book a Call</span><span class="hd__book-s" aria-hidden="true">Book</span><i aria-hidden="true"></i>';
+    book.setAttribute('aria-label', 'Book a Call');
     book.classList.add('is-kept');
     const form = $('#book');
     if (form && 'IntersectionObserver' in window) {
@@ -150,7 +150,7 @@
       if (video.classList.contains('is-playing')) return;
       if (!url) {
         const note = $('#videoNote');
-        if (note) note.textContent = 'Video coming soon. Book your free session below';
+        if (note) note.textContent = 'Video coming soon. Book a Call below';
         return;
       }
       const frame = document.createElement('iframe');
@@ -220,8 +220,8 @@
       const viaAcademy = !!(academy && academy.takesPageForm && academy.send);
       const viaSubmissions = !!(window.CapitalsDenSubmissions && window.CapitalsDenSubmissions.send);
       if (!viaAcademy && !viaSubmissions) {
-        const subject = `Free session request: ${v.name}`;
-        const body = `I'd like to book my free session.\n\nFirst name: ${v.name}\nEmail: ${v.email}\n${v.phone ? `Phone: ${v.phone}\n` : ''}`;
+        const subject = `Book a Call request: ${v.name}`;
+        const body = `I'd like to book a call.\n\nFirst name: ${v.name}\nEmail: ${v.email}\n${v.phone ? `Phone: ${v.phone}\n` : ''}`;
         location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         say(`Opening your email app to send this to ${to}.`, 'ok');
         return;
@@ -233,7 +233,7 @@
         : window.CapitalsDenSubmissions.send('academy', form, v);
       sent.then(() => {
         form.reset();
-        say('Got it. We will be in touch to lock in your free session.', 'ok');
+        say('Got it. We will be in touch to lock in your call.', 'ok');
       }, err => {
         // the field it is about: the Academy plugin names one, Submissions a
         // list; an older Academy plugin only ever turned down the email

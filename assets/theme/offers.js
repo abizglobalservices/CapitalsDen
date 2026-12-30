@@ -198,8 +198,8 @@
           // the print develops: in from nothing, settling from a touch large
           if (shown && c.dev !== dev) {
             c.dev = dev;
-            c.plant.style.opacity = (smooth(0, 1, dev) * (this.portrait ? .6 : 1)).toFixed(3);
-            c.plant.style.transform = dev >= 1 ? '' : `scale(${(1.06 - .06 * out3(dev)).toFixed(4)})`;
+            if (c.plant) c.plant.style.opacity = (smooth(0, 1, dev) * (this.portrait ? .6 : 1)).toFixed(3);
+            if (c.plant) c.plant.style.transform = dev >= 1 ? '' : `scale(${(1.06 - .06 * out3(dev)).toFixed(4)})`;
           }
         });
 

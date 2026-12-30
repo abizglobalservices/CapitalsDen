@@ -4,7 +4,7 @@ Ye file har round ke baad update hogi. Nayi chat pehle ye parhegi, taake client 
 
 ## Site
 Naam: Capital's Den
-Live link: https://abizglobalservices.github.io/CapitalsDen/?v=12
+Live link: https://abizglobalservices.github.io/CapitalsDen/?v=13
 Repo: github.com/abizglobalservices/CapitalsDen, local ~/workspace/bullionite/site
 Platform/hosting: GitHub Pages, branch main, root. Front-end static copy, forms disabled (form-guard.js), backend nahi.
 Deploy tareeqa: branch par kaam, merge main, push, unified stamp ?v=N har asset par, live verify.
@@ -18,9 +18,9 @@ Naam aur titles: Mukarram Mawjood, Founder, Head of Trading and Mentor. Journey 
 Social footer paanch naam: LinkedIn, Facebook, Instagram, YouTube, Twitter sirf naam, asal links baaki, form-guard.js CD_SOCIAL_LINKS ek jagah.
 
 ## Pages aur sections ka naqsha
-- Menu tarteeb: About, Our Services, Trading Game (Soon), Traders Hub, Blog, Contact, Book a Call.
-- 4 services: Trading Simulator Game, FX & 1-on-1 Mentorship, PMEX Account Opening, PSX Account Opening.
-- Book a Call 10 minutes, Pakistan Time (PKT), booking options 5: Inquiry, For collaboration and promotion, Open free demo account, Open Pakistan Mercantile Exchange account, Open Pakistan Stock Exchange account.
+- Menu tarteeb: About, Our Services, Trading Game, Traders Hub, Blog, Contact, Book a Call. Soon hat chuka, asal game laga hai.
+- 4 services: One-on-One Mentorship, PMEX Account, PSX Account, Forex/CFD/Crypto Account. Trading Simulator services mein nahi.
+- Book a Call 10 minutes, Pakistan Time (PKT), booking options 6: Inquiry, For Collaboration And Promotion, Open Free Demo Account, Open Pakistan Mercantile Exchange Account, Open Pakistan Stock Exchange Account, Open Forex/CFD/Crypto Account.
 - Book heading asal: "Trade with a plan, not a guess."
 - Footer: About, Platforms (MetaTrader 5 sirf naam), Quick Links sirf 4, Support info@capitalsden.com, risk disclaimer. Footer background opacity 20%, text rang original safed.
 - Traders Hub: sessions, crypto, workspace tabs, Technical Summary Matrix demo snapshot (sample values, live nahi), Regulated Onboarding 3 steps PMEX/PSX checklist.
@@ -54,7 +54,7 @@ Social footer paanch naam: LinkedIn, Facebook, Instagram, YouTube, Twitter sirf 
 - Partly baqi: social asal links, Trading Game tafseel, Traders Hub
   APIs/charts tafseel, mentor tafseel, asal FAQs.
 
-## Round ?v=12, 2026-12-30 without-client
+## Round ?v=13, 2026-12-30 without-client
 - Pivot Points: TradingView advanced chart Pivot Points Standard study 6 symbols Technicals mein, auto update. Exact table ke liye asal muft CORS data nahi mila (Stooq bot block, Binance 451, Yahoo CORS nahi, Investing widget 403), Partly.
 - ForexFactory calendar embed band hai (X-Frame-Options SAMEORIGIN, feed par CORS nahi), TradingView calendar barkarar, FF link add. Partly.
 - PSX dps embed band hai (X-Frame-Options SAMEORIGIN, frame-ancestors self), official link barkarar. Partly.
@@ -63,3 +63,14 @@ Social footer paanch naam: LinkedIn, Facebook, Instagram, YouTube, Twitter sirf 
 - Game lead tayyari: LINKS Book a Call page se joray, modal note details yahan save nahi hotin. Asal lead jagah client faisla Q4, Partly.
 - Naya global rule repo AGENTS.md mein: Partly items bar bar mukhtalif tareeqon se try, dobara approval nahi.
 - Kul 25 mein ab Done 11, Partly 14.
+
+## Round ?v=13, 2026-12-31 check again
+- Home showcase panels puranay naam par thay, naye 4 services lagay.
+- Academy 30-minute call aur Book Free Session purana tha, 10-minute
+  call aur Book a Call hua.
+- Our Services aur About se phool patte tasaveer hatayeen, One method
+  line hati, book page se individual naam hata company aaya,
+  CD_SOCIAL_LINKS mein twitter key add, Visit Store visible link.
+- Kul 25 video items sakht gintee: Done 12, Partly 13, Not done 0
+  (C19 aur C20 ab Done). Baqi Partly client PDF, social links,
+  faislay, pivot table, FF/PSX embed hadd, game lead jagah.
