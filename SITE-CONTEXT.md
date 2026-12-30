@@ -4,7 +4,7 @@ Ye file har round ke baad update hogi. Nayi chat pehle ye parhegi, taake client 
 
 ## Site
 Naam: Capital's Den
-Live link: https://abizglobalservices.github.io/CapitalsDen/?v=13
+Live link: https://abizglobalservices.github.io/CapitalsDen/?v=14
 Repo: github.com/abizglobalservices/CapitalsDen, local ~/workspace/bullionite/site
 Platform/hosting: GitHub Pages, branch main, root. Front-end static copy, forms disabled (form-guard.js), backend nahi.
 Deploy tareeqa: branch par kaam, merge main, push, unified stamp ?v=N har asset par, live verify.
@@ -74,3 +74,8 @@ Social footer paanch naam: LinkedIn, Facebook, Instagram, YouTube, Twitter sirf 
 - Kul 25 video items sakht gintee: Done 12, Partly 13, Not done 0
   (C19 aur C20 ab Done). Baqi Partly client PDF, social links,
   faislay, pivot table, FF/PSX embed hadd, game lead jagah.
+
+## Round ?v=14, 2026-12-31 hub widget fix
+- Technicals 6 TA widgets aur Fundamentals calendar chhupe tab mein load ho kar TradingView Something went wrong dete thay. Ab data-cd-tv-lazy placeholder, tab khulne par form-guard.js asal script inject karta hai, 8 second mein iframe na aaye to ek retry. Config wahi: symbols OANDA:XAUUSD/XAGUSD, BITSTAMP:BTCUSD/ETHUSD, TVC:USOIL, FX:EURUSD, interval 1D, locale en, theme light.
+- 404 page gehre ghalat URL par tootta tha: style.css, logo 2 aur contact link relative thay, ab /CapitalsDen/ absolute. Relative gintee 0.
+- Local headless mein TradingView network band hai, pivot/live widgets bhi iframe 0, script curl 200 sab. Asal load responsivetesttool aur Sardar phone par confirm hoga.

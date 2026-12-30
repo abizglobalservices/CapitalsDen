@@ -88,15 +88,40 @@ window.CD_SOCIAL_LINKS = { linkedin: '', instagram: '', youtube: '', facebook: '
     el.replaceWith(a);
   });
 })();
-/* Simple tabs for workspace/onboarding sections. */
+/* Simple tabs for workspace/onboarding sections. TradingView widgets in a
+   hidden panel load at zero width and show "Something went wrong", so lazy
+   placeholders (data-cd-tv-lazy) only become real scripts once their panel
+   is visible. One automatic retry if no iframe appears. */
 (function () {
+  function loadLazy(panel) {
+    panel.querySelectorAll('script[data-cd-tv-lazy]').forEach(function (ph) {
+      var s = document.createElement('script');
+      s.type = 'text/javascript'; s.async = true;
+      s.src = ph.getAttribute('data-cd-tv-lazy');
+      s.textContent = ph.textContent;
+      ph.replaceWith(s);
+      setTimeout(function () {
+        var box = s.parentNode;
+        if (box && !box.querySelector('iframe') && !s.getAttribute('data-cd-tv-retried')) {
+          var s2 = document.createElement('script');
+          s2.type = 'text/javascript'; s2.async = true; s2.src = s.src;
+          s2.textContent = s.textContent; s2.setAttribute('data-cd-tv-retried', '1');
+          s.replaceWith(s2);
+        }
+      }, 8000);
+    });
+  }
   document.querySelectorAll('[data-cd-tabs]').forEach(function (box) {
     var tabs = box.querySelectorAll('[data-cd-tab]');
     var panels = box.querySelectorAll('[data-cd-panel]');
+    panels.forEach(function (p) { if (!p.hidden) loadLazy(p); });
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
         tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
-        panels.forEach(function (p) { p.hidden = p.getAttribute('data-cd-panel') !== tab.getAttribute('data-cd-tab'); });
+        panels.forEach(function (p) {
+          p.hidden = p.getAttribute('data-cd-panel') !== tab.getAttribute('data-cd-tab');
+          if (!p.hidden) loadLazy(p);
+        });
       });
     });
   });
