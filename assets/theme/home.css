@@ -594,20 +594,6 @@ a:hover > .roll > span, button:hover > .roll > span { transform: translateY(-50%
   mix-blend-mode: multiply;
 }
 .panel:first-of-type { clip-path: none; }
-.panel__plant {
-  position: absolute; left: 0; top: 0;
-  width: 100%; height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-  user-select: none;
-}
-/* The last panel's plant runs off the bottom as the cloud bank arrives:
-   let its tip thin out rather than end on the seam. */
-.panel:last-of-type .panel__plant {
-  -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent);
-  mask-image: linear-gradient(to bottom, #000 86%, transparent);
-}
-
 .panel__title {
   position: absolute; left: 50%; top: 50%; z-index: 2;
   width: var(--tw, calc(var(--u) * 10.15));
@@ -1158,7 +1144,6 @@ a:hover > .roll > span, button:hover > .roll > span { transform: translateY(-50%
   .panel__title { top: 46%; }
   .panel__text { left: 5vw; right: 5vw; bottom: 6vw; width: auto; }
   .panel__text p { max-width: 70vw; }
-  .panel__plant { opacity: .6; }                 /* the small screen stacks type over the plants */
   .panel__facts { top: calc(var(--hd) * .5); bottom: auto; right: 5vw; width: 42vw; gap: 2.2vw; }
   .showcase__index { left: 5vw; top: calc(var(--hd) * .5); }
 

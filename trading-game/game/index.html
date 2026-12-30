@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Capital's Den — PSX (PKR), PMEX (PKR) &amp; Forex (USD) Demo V4</title>
-  <script src="../../assets/vendor/tailwind-3.4.17.js?v=11"></script>
+  <script src="../../assets/vendor/tailwind-3.4.17.js?v=12"></script>
   <style>
     :root[data-theme="dark"] {
       --bg: #070a09;
@@ -370,6 +370,7 @@
         <label class="flex gap-2 text-xs text-[var(--muted)]"><input type="checkbox" required /> I agree to be contacted by email or message. I understand trading can lose money.</label>
         <button type="submit" id="modalBtn" class="w-full bg-[var(--bull-strong)] text-white font-bold text-sm py-2.5 rounded-md"></button>
       </form>
+      <p class="text-xs text-center text-[var(--muted)]">Submitting takes you to the Capital's Den Book a Call page with your account choice selected. Details typed here are not saved or sent, please fill them on the Book a Call page so the team receives your request.</p>
       <p id="demoConfirm" class="text-xs text-center text-[var(--bull)] font-semibold min-h-[16px]"></p>
     </div>
   </div>
@@ -1020,7 +1021,7 @@
       // ---- Progress, daily challenge, mistakes, sharing, self-serve sign-up ----
     // Paste your own addresses here
     const LEAD_URL = '';   // form endpoint that stores leads
-    const LINKS = { forex: '', demo: '', psx: '', pmex: '', mentor: '' };   // online sign-up pages
+    const LINKS = { forex: '../../book/?for=forex', demo: '../../book/?for=demo', psx: '../../book/?for=psx', pmex: '../../book/?for=pmex', mentor: '../../book/?for=inquiry' };   // Book a Call page, asal lead jagah client faisla baqi
     var save = { xp: 0, badges: [], day: '', days: 0 };
     try { save = { ...save, ...JSON.parse(localStorage.getItem('cd-save') || '{}') }; } catch (e) {}
     function keep() { try { localStorage.setItem('cd-save', JSON.stringify(save)); } catch (e) {} }

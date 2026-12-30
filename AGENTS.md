@@ -14,3 +14,4 @@ Ye file repo ke andar hai. Jo bhi chat is site par kaam kare, pehle ye file parh
 10. Report gintee ke saath: kul, Done, Partly, Not done. Partly ko Done kabhi mat likho.
 11. Deploy sirf test pass aur Sardar ke phone check ke baad. ?v=N stamp lazmi.
 12. Kuch kharab ho to pehle restore, phir chotay qadam mein dobara.
+13. Jab tak saaray changes mukammal na hon, reh gaye aur Partly items ko Sardar ki dobara approval ke baghair bar bar mukhtalif tareeqon se try karte raho. Rukna sirf asal client tafseel, asal link, qeemat ya faislay par hai jo invent nahi ho sakta. Client ko bhejna, paisa, delete is mein shaamil nahi. (Sardar, 2026-12-30)

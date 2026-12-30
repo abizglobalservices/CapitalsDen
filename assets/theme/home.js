@@ -396,7 +396,6 @@
      ==================================================================== */
   const showEl = $('.showcase');
   const panels = $$('.panel', showEl);
-  const plants = panels.map(p => $('.panel__plant', p));
   const titles = panels.map(p => $('.panel__title', p));
   const indexButtons = $$('.showcase__index button:not(.showcase__skip)', showEl);
   const shapeSvg = $('.showcase__shapes', showEl);
@@ -550,7 +549,6 @@
           // Everything in a panel rides the scroll: its plant by a fifth of
           // the screen, its title by three tenths.
           const off = clamp(i - p, -1, 1);
-          plants[i].style.translate = `0 ${(off * .2 * vh).toFixed(1)}px`;
           titles[i].style.translate = `0 ${(off * .3 * vh).toFixed(1)}px`;
           // A title is only there while its panel is settled: it fades out over
           // the first quarter of a transition and in over the last.

@@ -1,43 +1,28 @@
-# CHANGE-LIST, Capital's Den round ?v=11, 2026-12-30
+# Change List, Round without-client v12, Date 2026-12-30
 
-Source: client modifications video 33:03, Drive file
-14z03UDXc_zcoFj778768QdnnTfHtFZTL, list
-docs/modifications-list-2026-12-30.md C01-C25, plus real Trading
-Game file capitals_den_game_v6.html from Sardar.
-Platform/hosting/price: video mein koi zikr nahi.
+Site: Capital's Den
+Branch: changes/2026-12-30-without-client-v12
+Scope lock, sirf ye files/sections badlenge: traders-hub/index.html (Technicals, Fundamentals, PSX tab), about/index.html (hero), index.html (showcase panel plant imgs), assets/theme/style.css (showcase plant rule, about hero logo, hub pivot/ff/psx note styles), assets/theme/home.css aur assets/theme/home.js (panel plant CSS/JS reference hatana), trading-game/game/index.html (lead LINKS aur note), AGENTS.md (retry rule), SITE-CONTEXT.md, CHANGE-LIST.md, stamp ?v=11 se ?v=12 saari HTML.
+Nahi badlega: footer opacity 20% text safed, WhatsApp community link, booking 6 options, client walay items (PDF text, mentor cards, FAQs, review screenshots, social links, Field Notes faisla, About timeline faisla).
 
-## Scope lock
-Home hero candles, home duplicate mentor strip, home store label,
-footer Twitter naam, book page naam aur options, contact duplicate
-join aur note form, Traders Hub live prices/technicals/calendar/PSX
-naam/order/onboarding third tab, Trading Game asal game aur Soon
-hatana, Our Services chaar services aur fit/principle sections,
-About hero aur Discipline, stamp ?v=10 se ?v=11.
-Nahi badlega: footer opacity 20% text original safed,
-info@capitalsden.com, Platforms sirf naam, Newport address,
-WhatsApp community link, menu tarteeb, pinned animation,
-forms band, social asal links baqi.
+| No | Page/Section | Purani value | Nayi value | Saboot | Haal |
+|----|--------------|--------------|------------|--------|------|
+| C01 | Traders Hub Technicals | Pivot Points table nahi, sirf TradingView summary/MA | Har 6 symbol par TradingView advanced chart Pivot Points Standard study ke saath, auto update, source saaf likha. Table ke liye asal muft CORS data na mila to Partly | Hub technicals tab mein 6 pivot chart, screenshot | Partly |
+| C02 | Traders Hub Fundamentals | TradingView calendar | ForexFactory asal embed try, band ho to TradingView barkarar aur FF link add, wajah saboot | FF headers: calendar X-Frame-Options SAMEORIGIN 403, XML par CORS nahi | Partly |
+| C03 | Traders Hub PSX tab | dps.psx.com.pk link | Page ke andar embed try, band ho to link barkarar wajah saboot | dps headers X-Frame-Options SAMEORIGIN, frame-ancestors self | Partly |
+| C04 | About hero | Heading About Capital's Den, logo alag nahi, purani lede line baqi | Logo heading ke saath, purani lede/pre line hatao jo the power to create money wali baat se judi hai | About screenshot 393/1280, purani line gintee 0 | Done |
+| C05 | Home showcase services panels | panel__plant 4 imgs display none se chhupi | Imgs aur CSS rule asal mein hatao, gintee 0, layout waisa hi | grep panel__plant 0, home screenshot | Done |
+| C06 | Trading Game lead form | LEAD_URL khaali, LINKS khaali, details kahin nahi jateen | Tayyari: LINKS Book a Call page se joray, modal mein saaf note details yahan save nahi hotin, Book a Call par bharni hongi. Asal lead jagah client faisla, Partly | Game modal screenshot, LINKS values | Partly |
 
-## Items
-C01 hero candles chhoti aur sakoon. Done.
-C05 Learn the method duplicate strip hata. Done.
-C06 Coming Soon se More to Come. Done.
-C07 Twitter naam footer mein, asal links baqi. Partly.
-C08 Book page par fard ka naam kam, Capital's Den numaya. Done.
-C09 chhata option Open Forex/CFD/Crypto Account, har lafz capital. Done.
-C11 Contact duplicate join box aur note form hata. Done.
-C12 Traders Hub Live Market Prices TradingView 6 symbols. Done.
-C14 Technicals TradingView summary har symbol, Pivot Points baqi. Partly.
-C15 Fundamentals economic calendar auto update. Done.
-C16 PSX Top Stocks se PSX Stocks, DPS portal link. Done.
-C17 Hub tarteeb charts, workspace, every session, onboarding,
-Forex/CFD/Crypto third tab. Done.
-C18 asal Trading Game iframe, Tailwind self hosted, Soon hata,
-lead form connection baqi. Partly.
-C19/C20 chaar services, leaf background chhupaya, Which one is
-yours aur principle strip hata. Done.
-C22 About Capital's Den hero, Mathematics se Discipline. Done.
-Partly client PDF par: C02 journey, C03 mentor cards, C10 FAQs,
-C13 PSX likhi tafseel, C21 four ways text, C24 review screenshots.
-Sawal: Q1 Field Notes, Q3 About timeline/team, Q4 game lead
-destination, Q5 Pivot Points source.
+Unclear, client se poochna hai:
+- Game lead asal mein kahan jaye CRM email WhatsApp Q4
+- Pivot Points exact table ke liye Investing.com account ya paid data source Q5
+
+Reviewer check:
+- Har item preview par verify hua: alag reviewer agent se
+- Purani value ki poori site search gintee: report mein
+- Baseline se unrelated farq: report mein
+- Test pass: local verify script
+
+Gintee: Kul 6, Done 2, Partly 4, Not done 0
+Kul 25 video changes mein ab: Done 11, Partly 14, Not done 0
