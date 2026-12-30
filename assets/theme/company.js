@@ -76,8 +76,8 @@
           el.style.transform = `translate3d(0, ${(-g * 24).toFixed(1)}px, 0)`;
         });
         const joined = span(s, 1.2, 1.55);
-        plant.style.opacity = (joined * .62).toFixed(3);
-        plant.style.transform = `scale(${(1.06 - joined * .06).toFixed(4)})`;
+        if (plant) plant.style.opacity = (joined * .62).toFixed(3);
+        if (plant) plant.style.transform = `scale(${(1.06 - joined * .06).toFixed(4)})`;
         const r = span(s, 1.28, 1.6);
         one.style.opacity = r.toFixed(3);
         one.style.transform = `translate3d(0, ${((1 - smoother(r)) * 26).toFixed(1)}px, 0)`;

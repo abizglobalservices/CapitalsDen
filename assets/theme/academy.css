@@ -46,7 +46,7 @@
 .ac-btn:hover i::after { translate: 2px 0; }
 .ac-btn:disabled { opacity: .6; cursor: default; }
 
-/* The header's Book pill is the Academy's on this page: "Book Free Session",
+/* The header's Book pill is the Academy's on this page: "Book a Call",
    to the form below (or the Academy popup, when it takes the click), kept
    beside [M] on a phone, and away while the form itself is on screen.
    Set by assets/academy.js. */

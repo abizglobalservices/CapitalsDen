@@ -76,7 +76,7 @@ window.CD_WHATSAPP_COMMUNITY_URL = 'https://chat.whatsapp.com/LNNUajKDKimLR6Cjjt
    quotes below and that name becomes a link everywhere it appears.
    Leave empty until the real link arrives; the name then shows as
    plain text, no fake link. */
-window.CD_SOCIAL_LINKS = { linkedin: '', instagram: '', youtube: '', facebook: '' };
+window.CD_SOCIAL_LINKS = { linkedin: '', instagram: '', youtube: '', facebook: '', twitter: '' };
 (function () {
   var links = window.CD_SOCIAL_LINKS || {};
   document.querySelectorAll('[data-cd-social]').forEach(function (el) {
