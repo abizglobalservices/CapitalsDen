@@ -594,9 +594,6 @@ a:hover > .roll > span, button:hover > .roll > span { transform: translateY(-50%
   mix-blend-mode: multiply;
 }
 .panel:first-of-type { clip-path: none; }
-/* The last panel's plant runs off the bottom as the cloud bank arrives:
-   let its tip thin out rather than end on the seam. */
-.panel:last-of-type 
 .panel__title {
   position: absolute; left: 50%; top: 50%; z-index: 2;
   width: var(--tw, calc(var(--u) * 10.15));

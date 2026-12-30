@@ -2,7 +2,7 @@
 
 Site: Capital's Den
 Branch: changes/2026-12-30-without-client-v12
-Scope lock, sirf ye files/sections badlenge: traders-hub/index.html (Technicals, Fundamentals, PSX tab), about/index.html (hero), index.html (showcase panel plant imgs), assets/theme/style.css (showcase plant rule, about hero logo, hub pivot/ff/psx note styles), trading-game/game/index.html (lead LINKS aur note), SITE-CONTEXT.md, CHANGE-LIST.md, stamp ?v=11 se ?v=12 saari HTML.
+Scope lock, sirf ye files/sections badlenge: traders-hub/index.html (Technicals, Fundamentals, PSX tab), about/index.html (hero), index.html (showcase panel plant imgs), assets/theme/style.css (showcase plant rule, about hero logo, hub pivot/ff/psx note styles), assets/theme/home.css aur assets/theme/home.js (panel plant CSS/JS reference hatana), trading-game/game/index.html (lead LINKS aur note), AGENTS.md (retry rule), SITE-CONTEXT.md, CHANGE-LIST.md, stamp ?v=11 se ?v=12 saari HTML.
 Nahi badlega: footer opacity 20% text safed, WhatsApp community link, booking 6 options, client walay items (PDF text, mentor cards, FAQs, review screenshots, social links, Field Notes faisla, About timeline faisla).
 
 | No | Page/Section | Purani value | Nayi value | Saboot | Haal |
