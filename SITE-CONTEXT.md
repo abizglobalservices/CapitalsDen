@@ -4,7 +4,7 @@ Ye file har round ke baad update hogi. Nayi chat pehle ye parhegi, taake client 
 
 ## Site
 Naam: Capital's Den
-Live link: https://abizglobalservices.github.io/CapitalsDen/?v=11
+Live link: https://abizglobalservices.github.io/CapitalsDen/?v=12
 Repo: github.com/abizglobalservices/CapitalsDen, local ~/workspace/bullionite/site
 Platform/hosting: GitHub Pages, branch main, root. Front-end static copy, forms disabled (form-guard.js), backend nahi.
 Deploy tareeqa: branch par kaam, merge main, push, unified stamp ?v=N har asset par, live verify.
@@ -53,3 +53,13 @@ Social footer paanch naam: LinkedIn, Facebook, Instagram, YouTube, Twitter sirf 
   link par jata hai.
 - Partly baqi: social asal links, Trading Game tafseel, Traders Hub
   APIs/charts tafseel, mentor tafseel, asal FAQs.
+
+## Round ?v=12, 2026-12-30 without-client
+- Pivot Points: TradingView advanced chart Pivot Points Standard study 6 symbols Technicals mein, auto update. Exact table ke liye asal muft CORS data nahi mila (Stooq bot block, Binance 451, Yahoo CORS nahi, Investing widget 403), Partly.
+- ForexFactory calendar embed band hai (X-Frame-Options SAMEORIGIN, feed par CORS nahi), TradingView calendar barkarar, FF link add. Partly.
+- PSX dps embed band hai (X-Frame-Options SAMEORIGIN, frame-ancestors self), official link barkarar. Partly.
+- About hero logo heading ke oopar, purani power-to-create-money lines hatayeen. Done.
+- Home showcase panel plant imgs, CSS aur JS reference asal mein hataye, gintee 0. Done.
+- Game lead tayyari: LINKS Book a Call page se joray, modal note details yahan save nahi hotin. Asal lead jagah client faisla Q4, Partly.
+- Naya global rule repo AGENTS.md mein: Partly items bar bar mukhtalif tareeqon se try, dobara approval nahi.
+- Kul 25 mein ab Done 11, Partly 14.
