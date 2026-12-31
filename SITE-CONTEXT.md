@@ -4,7 +4,7 @@ Ye file har round ke baad update hogi. Nayi chat pehle ye parhegi, taake client 
 
 ## Site
 Naam: Capital's Den
-Live link: https://abizglobalservices.github.io/CapitalsDen/?v=15
+Live link: https://abizglobalservices.github.io/CapitalsDen/?v=16
 Repo: github.com/abizglobalservices/CapitalsDen, local ~/workspace/bullionite/site
 Platform/hosting: GitHub Pages, branch main, root. Front-end static copy, forms disabled (form-guard.js), backend nahi.
 Deploy tareeqa: branch par kaam, merge main, push, unified stamp ?v=N har asset par, live verify.
@@ -82,3 +82,6 @@ Social footer paanch naam: LinkedIn, Facebook, Instagram, YouTube, Twitter sirf 
 
 ## Round ?v=15, 2026-12-31 hub TA widget direct iframe
 Asal browser saboot v14: Technicals TA 0/12 Something went wrong, pivot 12/12. Symbols durust thay, script embed tareeqa fail. TA 6 aur calendar direct tradingview-widget.com iframe, tab khulne par src. Asal load parent cloud check baqi.
+
+## Round ?v=16, 2027-01-01 hub TA widget numeric height
+Asal browser saboot v15: TA gauge 0/12, calendar load, pivot 12/12. Ek symbol par 15 variants test: purani config width/height 100% string aur displayMode single skeleton par rukti thi. Chala hua variant direct iframe, interval 1D, width 425 numeric, height 980 numeric, displayMode multiple, Summary/Oscillators/Moving Averages teeno poore. Wahi 6 symbols par lagaya, card height 980. Local asal page 393/768 par Gold/Silver data load verify, responsive overflow 0. Parent cloud aur Sardar phone final confirm baqi.
